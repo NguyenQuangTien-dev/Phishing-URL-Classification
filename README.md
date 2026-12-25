@@ -1,10 +1,14 @@
 # Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage
 
+- **Họ và tên:** Nguyễn Quang Tiến
+- **MSSV:** 1150070044
+- **Lớp:** 11_TTMT
+
 Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage**.
 
 > **Lưu ý an toàn & phạm vi khoa học:**
 > - Toàn bộ chương trình phân tích **ngoại tuyến trên chuỗi tên miền** (`eTLD+1`), **tuyệt đối không gửi yêu cầu DNS/HTTP hay truy cập bất kỳ URL phishing nào**.
-> - Dữ liệu thô PhishTank và danh sách URL/tên miền phishing sống **không được phân phối trực tiếp** trong kho công khai này nhằm tuân thủ điều khoản nguồn dữ liệu và đảm bảo an toàn; hướng dẫn tải chính thức và kiểm tra checksum SHA-256 được trình bày đầy đủ tại Mục 3.
+> - Dữ liệu thô PhishTank và danh sách URL/tên miền phishing sống **không được phân phối trực tiếp** trong kho công khai này nhằm tuân thủ điều khoản nguồn dữ liệu và đảm bảo an toàn; hướng dẫn tải chính thức và kiểm tra checksum SHA-256 được trình bày đầy đủ tại Mục 2.
 > - Nhãn `0` lấy từ danh sách phổ biến **Tranco** chỉ là **nhãn proxy** (không phải tập URL hợp pháp được xác minh độc lập). Do khác biệt bản chất mốc thời gian giữa `submission_time` của PhishTank và `list_date` của Tranco, thực nghiệm hiện tại được báo cáo trung thực là **đánh giá thăm dò trên bộ dữ liệu 3 tháng**, chưa tuyên bố đã giải quyết hoàn toàn Temporal Leakage.
 
 ---
@@ -19,60 +23,9 @@ Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **Ph�
 
 ---
 
-## 2. Cấu trúc thư mục
+## 2. Nguồn dữ liệu, điều khoản phân phối và cách tái tạo
 
-```text
-Phishing-URL-Classification/
-├── 01_prepare.py                           # Tiền xử lý, chuẩn hóa eTLD+1, tạo manifest.json
-├── 02_train.py                             # Huấn luyện gốc (LR + LightGBM) và lưu best_model.joblib
-├── 03_predict.py                           # Dự đoán offline cho một URL/tên miền
-├── 04_visualize.py                         # Vẽ biểu đồ bước đầu
-├── 05_error_analysis.py                    # Phân tích lỗi trên tập Test
-├── 06_tai_lap_bai_bao.py                   # Đối chiếu phân bố TLD trên tập dữ liệu nghiên cứu
-├── 07_kiem_tra_leakage.py                  # Kiểm toán Domain Leakage & thời gian bản đầu
-├── 08_thu_nghiem_3_seed.py                 # Kiểm tra 3 seed LightGBM bản đầu
-├── 09_demo_tren_vscode.py                  # Demo chạy nhanh trên Terminal VS Code
-├── 10_demo_xuat_ket_qua_csv.py             # Demo xuất kết quả dự đoán CSV/Excel
-├── 11_xuat_mau_phishing_test.py            # Xuất thống kê mẫu phishing tập Test
-├── 12_doi_chieu_so_lieu_bai_bao.py         # Kiểm tra số liệu Bảng 1–3 Agarwal & Vasek (2026)
-├── features.py                             # Trích xuất 13 đặc trưng từ vựng ngoại tuyến
-├── app.py                                  # Website demo Streamlit cục bộ
-├── CHAY_WEB.bat                            # Tệp khởi chạy nhanh website trên Windows
-├── .streamlit/config.toml                  # Cấu hình giao diện Streamlit
-├── requirements.txt                        # Thư viện lõi (pandas, scikit-learn, lightgbm, ...)
-├── requirements_web.txt                    # Thư viện website demo (streamlit)
-├── HUONG_DAN_CHAY_WEB.md                   # Hướng dẫn cài đặt và demo website
-├── KE_HOACH_BAO_CAO.md                     # Kế hoạch cấu trúc báo cáo
-├── data/
-│   ├── raw/.gitkeep                        # Nơi đặt dữ liệu thô sau khi tự tải (bị gitignore)
-│   └── processed/manifest.json             # Checksum SHA-256, ID Tranco và siêu dữ liệu chuẩn bị
-├── demo/                                   # Dữ liệu giả lập .test (chỉ dùng kiểm thử kỹ thuật)
-├── cuoi_ky/                          # Bộ mã hỗ trợ kiểm kê và thực nghiệm bổ sung
-├── cuoi_ky_outputs/
-│   ├── phan_tich_cuoi_ky/                  # *** KẾT QUẢ THỰC NGHIỆM CUỐI KỲ CHÍNH THỨC ***
-│   │   ├── 01_kiem_toan_du_lieu_va_leakage.py
-│   │   ├── 02_thuc_nghiem_mo_hinh.py
-│   │   ├── 03_ve_bieu_do.py
-│   │   ├── 04_tao_slide_pptx.py
-│   │   ├── BAO_CAO_CUOI_KY.md        # Báo cáo kết quả thực nghiệm đầy đủ
-│   │   ├── BAO_CAO_CUOI_KY.pptx      # Slide trình chiếu cuối kỳ (14 trang)
-│   │   ├── HUONG_DAN_CHAY_LAI.md           # Hướng dẫn tái lập chi tiết từng lệnh
-│   │   ├── bieu_do/                        # 9 biểu đồ PNG (300 DPI)
-│   │   └── ket_qua/
-│   │       ├── audit/                      # Kết quả kiểm toán Leakage & thời gian
-│   │       └── mo_hinh/                    # Bảng so sánh, ma trận nhầm lẫn, 3-seed, feature importance
-│   └── seed_stability_moi/                 # Kết quả chạy 3 seed bổ sung
-└── results/
-    ├── 3thang/                             # Kết quả nền và best_model.joblib dùng cho app.py
-    ├── bai_bao_goc/doi_chieu_so_lieu_cong_bo/  # Bảng 1–3 & SVG đối chiếu bài báo gốc
-    └── demo_url/                           # Ví dụ kết quả dự đoán trên 8 URL an toàn
-```
-
----
-
-## 3. Nguồn dữ liệu, điều khoản phân phối và cách tái tạo
-
-### 3.1. Nguồn dữ liệu chính thức
+### 2.1. Nguồn dữ liệu chính thức
 
 | Nguồn | Vai trò | Đường dẫn chính thức | Điều khoản & xử lý trong repository |
 |---|---|---|---|
@@ -80,7 +33,7 @@ Phishing-URL-Classification/
 | **Tranco Top-1M** (3 danh sách) | Lớp âm proxy (`label=0`, độ phổ biến tên miền) | https://tranco-list.eu/ | Tổng hợp từ nhiều nguồn bên thứ ba (CC BY / CC BY-SA / CC BY-NC) và dung lượng lớn (~9,7 MB/tệp) → **không đưa 3 tệp ZIP thô lên GitHub**; giữ `data/processed/manifest.json` ghi nhận 3 mã danh sách (`645ZX` ngày `2026-08-15`, `N2PYW` ngày `2026-09-15`, `N26XW` ngày `2026-10-14`) cùng checksum SHA-256. |
 | **Dữ liệu giả lập kiểm thử** (`demo/`) | Smoke-test quy trình chạy mã | Sinh cục bộ bởi `demo/make_fake_data.py` | Chỉ gồm tên miền `.test` dành riêng theo RFC 2606; **tuyệt đối không dùng số liệu demo trong báo cáo**. |
 
-### 3.2. Tái tạo tập dữ liệu thực nghiệm
+### 2.2. Tái tạo tập dữ liệu thực nghiệm
 
 Sau khi tải tệp PhishTank và 3 danh sách Tranco vào `data/raw/`, chạy lệnh chuẩn bị dữ liệu (không mở URL):
 
@@ -103,16 +56,16 @@ python 01_prepare.py --phish demo/online-valid.csv `
 
 ---
 
-## 4. Phương pháp và tóm tắt kết quả thực nghiệm cuối kỳ
+## 3. Phương pháp và tóm tắt kết quả thực nghiệm cuối kỳ
 
-### 4.1. Thiết lập thực nghiệm
+### 3.1. Thiết lập thực nghiệm
 
 - **Tập dữ liệu 3 tháng (`domains_3thang.csv`):** **12.550** tên miền duy nhất gồm Train **4.406** (1.412 PhishTank, 2.994 Tranco), Validation **4.436** (1.446 PhishTank, 2.990 Tranco) và Test **3.708** (724 PhishTank, 2.984 Tranco).
 - **Kiểm tra Domain Leakage:** **0 tên miền trùng** giữa Train, Validation và Test ở cả 3 cấp độ (`exact_domain`, `normalized_domain`, `eTLD+1`) và 0 xung đột nhãn.
 - **Đặc trưng:** 13 đặc trưng từ vựng ngoại tuyến (`domain_length`, `stem_length`, `dot_count`, `hyphen_count`, `digit_count`, `digit_ratio`, `vowel_ratio`, `entropy`, `longest_label`, `tld_length`, `punycode`, `starts_digit`, `double_hyphen`).
 - **Quy tắc chọn ngưỡng:** Chọn ngưỡng duy nhất trên các mẫu nhãn 0 của tập **Validation** (n = 2.990) sao cho `Validation FPR ≤ 1%` (`29/2.990 = 0,97%`). Tập Test không tham gia chọn ngưỡng hay mô hình.
 
-### 4.2. Bảng kết quả chính trên tập Test (n = 3.708)
+### 3.2. Bảng kết quả chính trên tập Test (n = 3.708)
 
 *Nguồn số liệu kiểm chứng:* `cuoi_ky_outputs/phan_tich_cuoi_ky/ket_qua/mo_hinh/`
 
@@ -122,7 +75,7 @@ python 01_prepare.py --phish demo/online-valid.csv `
 | **LightGBM** (Chính, bagging+subsampling, `seed=42`) | **0,86165** | **0,90734** | **0,32459** | **0,47813** | **0,99196** | **0,80%** | **0,66690** | **0,82605** | 2.960 / 24 / 489 / 235 |
 | **LightGBM (TB ± SD mẫu, 3 seed 42–44)** | 0,86030 ± 0,00135 | 0,89720 ± 0,00900 | 0,32136 ± 0,00558 | 0,47321 ± 0,00654 | 0,99106 ± 0,00084 | 0,89% ± 0,08% | 0,66474 ± 0,00188 | 0,82563 ± 0,00043 | FP: 26,7 ± 2,5 \| FN: 491,3 ± 4,0 |
 
-### 4.3. Biểu đồ minh họa chính
+### 3.3. Biểu đồ minh họa chính
 
 Các biểu đồ độ phân giải cao (300 DPI) lưu tại `cuoi_ky_outputs/phan_tich_cuoi_ky/bieu_do/`:
 
@@ -138,9 +91,9 @@ Các biểu đồ độ phân giải cao (300 DPI) lưu tại `cuoi_ky_outputs/p
 
 ---
 
-## 5. Hướng dẫn cài đặt và chạy chương trình
+## 4. Hướng dẫn cài đặt và chạy chương trình
 
-### 5.1. Cài đặt môi trường (Windows PowerShell)
+### 4.1. Cài đặt môi trường (Windows PowerShell)
 
 ```powershell
 py -3.11 -m venv .venv
@@ -151,9 +104,9 @@ pip install matplotlib python-pptx
 pip install -r requirements_web.txt
 ```
 
-### 5.2. Chạy lại bộ thực nghiệm cuối kỳ
+### 4.2. Chạy lại bộ thực nghiệm cuối kỳ
 
-*(Yêu cầu đã đặt dữ liệu thô vào `data/raw/` và tạo `data/processed/domains_3thang.csv` theo Mục 3.2)*
+*(Yêu cầu đã đặt dữ liệu thô vào `data/raw/` và tạo `data/processed/domains_3thang.csv` theo Mục 2.2)*
 
 ```powershell
 python cuoi_ky_outputs/phan_tich_cuoi_ky/01_kiem_toan_du_lieu_va_leakage.py
@@ -164,7 +117,7 @@ python cuoi_ky_outputs/phan_tich_cuoi_ky/04_tao_slide_pptx.py
 
 Xem chi tiết tại [`cuoi_ky_outputs/phan_tich_cuoi_ky/HUONG_DAN_CHAY_LAI.md`](cuoi_ky_outputs/phan_tich_cuoi_ky/HUONG_DAN_CHAY_LAI.md).
 
-### 5.3. Chạy dự đoán offline và Website demo Streamlit
+### 4.3. Chạy dự đoán offline và Website demo Streamlit
 
 ```powershell
 # Dự đoán nhanh 1 URL ngoại tuyến (không truy cập mạng)
@@ -178,7 +131,7 @@ Truy cập `http://127.0.0.1:8501` trên trình duyệt (hoặc chạy trực ti
 
 ---
 
-## 6. Tài liệu nền và tham khảo chính
+## 5. Tài liệu nền và tham khảo chính
 
 1. **Agarwal, S., & Vasek, M. (2026).** *Examining newly registered phishing domains at scale.* Journal of Cybersecurity, 12(1), tyag020. DOI: https://doi.org/10.1093/cybsec/tyag020
 2. **Ma, J., Saul, L. K., Savage, S., & Voelker, G. M. (2009).** *Beyond Blacklists: Learning to Detect Malicious Web Sites from Suspicious URLs.* ACM KDD '09. DOI: https://doi.org/10.1145/1557019.1557153
