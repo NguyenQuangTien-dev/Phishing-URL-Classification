@@ -1,4 +1,4 @@
-DT089 - TAI LAP CO CHON LOC (THONG KE PHAN BO TLD)
+Phishing URL Classification - TAI LAP CO CHON LOC (THONG KE PHAN BO TLD)
 Bai tham chieu: Agarwal & Vasek, Journal of Cybersecurity (2026), DOI: 10.1093/cybsec/tyag020.
 Nghien cuu goc: 15.126 ten mien phishing MOI DANG KY, tap du lieu cua doi tac 2023-2024.
 Phan tai hien: trich xuat public suffix va thong ke tan suat / ty le TLD nhu muc TLDs cua bai bao.

@@ -1,4 +1,4 @@
-DT089 - ERROR ANALYSIS ON TEST SET
+Phishing URL Classification - ERROR ANALYSIS ON TEST SET
 Model: LightGBM, seed=42
 Data: data\processed\domains_3thang.csv
 Test n: 3708 (negatives 2984, positives 724)

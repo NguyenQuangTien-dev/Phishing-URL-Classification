@@ -1,7 +1,0 @@
-DT089 - Ghi chu 3 lan huan luyen LightGBM
-- Moi lan su dung cung du lieu va chia tap theo thang 08/09/10-2026.
-- Co bat subsample=0.8, subsample_freq=1 va colsample_bytree=0.8 nen seed anh huong den viec lay mau.
-- Nguong moi lan duoc chon tren Validation voi FPR muc tieu 1%; Test khong dung de chon nguong.
-- Day khong phai 3 bo Test doc lap, va khong giai quyet sai lech moc thoi gian giua PhishTank/Tranco.
-- Khong chon mo hinh dua vao chi so Test; ket qua chi mo ta do on dinh tren split hien tai.
-- Khong ghi de mo hinh best_model.joblib cua website.

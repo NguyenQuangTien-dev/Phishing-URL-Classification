@@ -1,4 +1,4 @@
-DT089 - NOTES FOR RESEARCH REPORT
+Phishing URL Classification - NOTES FOR RESEARCH REPORT
 ==================================
 1. PhishTank timestamp: original URL submission time. This data is a snapshot
    of URLs still online on download day, with survivorship/selection bias.

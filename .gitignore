@@ -30,11 +30,9 @@ Thumbs.db
 desktop.ini
 
 # === Thu muc sao luu, file ZIP du thua & duong dan may cuc bo ===
-dt089_cuoi_ky_outputs/ban_sao_*/
-dt089_cuoi_ky_outputs/kiem_ke_du_an.json
-DT089_KET_QUA_CUOI_KY.zip
-results/DT089_ket_qua_cap_nhat.zip
-dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/bieu_do.zip
+cuoi_ky_outputs/ban_sao_*/
+cuoi_ky_outputs/kiem_ke_du_an.json
+*.zip
 results/demo_thay/
 
 # === Du lieu tho han che phan phoi & danh sach URL/ten mien phishing song ===
@@ -48,5 +46,5 @@ data/processed/domains_3thang.csv
 results/3thang/error_analysis/false_negatives.csv
 results/3thang/error_analysis/false_positives.csv
 results/3thang/error_analysis/test_predictions.csv
-results/3thang/error_analysis/DT089_Phan_Tich_Phishing_Test.xlsx
-dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/ket_qua/mo_hinh/du_bao_tap_test.csv
+results/3thang/error_analysis/*.xlsx
+cuoi_ky_outputs/phan_tich_cuoi_ky/ket_qua/mo_hinh/du_bao_tap_test.csv

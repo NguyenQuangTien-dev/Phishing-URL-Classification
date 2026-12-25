@@ -1,6 +1,6 @@
-# DT089 – Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage
+# Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage
 
-Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **DT089: Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage**.
+Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage**.
 
 > **Lưu ý an toàn & phạm vi khoa học:**
 > - Toàn bộ chương trình phân tích **ngoại tuyến trên chuỗi tên miền** (`eTLD+1`), **tuyệt đối không gửi yêu cầu DNS/HTTP hay truy cập bất kỳ URL phishing nào**.
@@ -22,13 +22,13 @@ Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **DT0
 ## 2. Cấu trúc thư mục
 
 ```text
-DT089-Phishing-URL-Classification/
+Phishing-URL-Classification/
 ├── 01_prepare.py                           # Tiền xử lý, chuẩn hóa eTLD+1, tạo manifest.json
 ├── 02_train.py                             # Huấn luyện gốc (LR + LightGBM) và lưu best_model.joblib
 ├── 03_predict.py                           # Dự đoán offline cho một URL/tên miền
 ├── 04_visualize.py                         # Vẽ biểu đồ bước đầu
 ├── 05_error_analysis.py                    # Phân tích lỗi trên tập Test
-├── 06_tai_lap_bai_bao.py                   # Đối chiếu phân bố TLD trên tập DT089
+├── 06_tai_lap_bai_bao.py                   # Đối chiếu phân bố TLD trên tập dữ liệu nghiên cứu
 ├── 07_kiem_tra_leakage.py                  # Kiểm toán Domain Leakage & thời gian bản đầu
 ├── 08_thu_nghiem_3_seed.py                 # Kiểm tra 3 seed LightGBM bản đầu
 ├── 09_demo_tren_vscode.py                  # Demo chạy nhanh trên Terminal VS Code
@@ -47,15 +47,15 @@ DT089-Phishing-URL-Classification/
 │   ├── raw/.gitkeep                        # Nơi đặt dữ liệu thô sau khi tự tải (bị gitignore)
 │   └── processed/manifest.json             # Checksum SHA-256, ID Tranco và siêu dữ liệu chuẩn bị
 ├── demo/                                   # Dữ liệu giả lập .test (chỉ dùng kiểm thử kỹ thuật)
-├── dt089_cuoi_ky/                          # Bộ mã hỗ trợ kiểm kê và thực nghiệm bổ sung
-├── dt089_cuoi_ky_outputs/
+├── cuoi_ky/                          # Bộ mã hỗ trợ kiểm kê và thực nghiệm bổ sung
+├── cuoi_ky_outputs/
 │   ├── phan_tich_cuoi_ky/                  # *** KẾT QUẢ THỰC NGHIỆM CUỐI KỲ CHÍNH THỨC ***
 │   │   ├── 01_kiem_toan_du_lieu_va_leakage.py
 │   │   ├── 02_thuc_nghiem_mo_hinh.py
 │   │   ├── 03_ve_bieu_do.py
 │   │   ├── 04_tao_slide_pptx.py
-│   │   ├── BAO_CAO_CUOI_KY_DT089.md        # Báo cáo kết quả thực nghiệm đầy đủ
-│   │   ├── BAO_CAO_CUOI_KY_DT089.pptx      # Slide trình chiếu cuối kỳ (14 trang)
+│   │   ├── BAO_CAO_CUOI_KY.md        # Báo cáo kết quả thực nghiệm đầy đủ
+│   │   ├── BAO_CAO_CUOI_KY.pptx      # Slide trình chiếu cuối kỳ (14 trang)
 │   │   ├── HUONG_DAN_CHAY_LAI.md           # Hướng dẫn tái lập chi tiết từng lệnh
 │   │   ├── bieu_do/                        # 9 biểu đồ PNG (300 DPI)
 │   │   └── ket_qua/
@@ -114,7 +114,7 @@ python 01_prepare.py --phish demo/online-valid.csv `
 
 ### 4.2. Bảng kết quả chính trên tập Test (n = 3.708)
 
-*Nguồn số liệu kiểm chứng:* `dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/ket_qua/mo_hinh/`
+*Nguồn số liệu kiểm chứng:* `cuoi_ky_outputs/phan_tich_cuoi_ky/ket_qua/mo_hinh/`
 
 | Mô hình | Accuracy | Precision | Recall | F1-score | Specificity | FPR | PR-AUC | ROC-AUC | TN / FP / FN / TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -124,7 +124,7 @@ python 01_prepare.py --phish demo/online-valid.csv `
 
 ### 4.3. Biểu đồ minh họa chính
 
-Các biểu đồ độ phân giải cao (300 DPI) lưu tại `dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/bieu_do/`:
+Các biểu đồ độ phân giải cao (300 DPI) lưu tại `cuoi_ky_outputs/phan_tich_cuoi_ky/bieu_do/`:
 
 - `01_phan_bo_du_lieu_train_val_test.png` – Phân bố dữ liệu Train/Validation/Test
 - `02_so_sanh_chi_so_lr_vs_lgbm.png` – So sánh PR-AUC, ROC-AUC, Precision, Recall, F1-score
@@ -134,7 +134,7 @@ Các biểu đồ độ phân giải cao (300 DPI) lưu tại `dt089_cuoi_ky_out
 - `06_danh_gia_tham_do_theo_thoi_gian.png` – Phân tích thăm dò theo thời gian và độ lệch mốc Tranco
 - `07_doi_chieu_bai_bao_goc_agarwal_vasek_2026.png` – Đối chiếu số liệu công bố Bảng 2–3 Agarwal & Vasek (2026)
 
-![So sánh hiệu năng Logistic Regression và LightGBM](dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/bieu_do/02_so_sanh_chi_so_lr_vs_lgbm.png)
+![So sánh hiệu năng Logistic Regression và LightGBM](cuoi_ky_outputs/phan_tich_cuoi_ky/bieu_do/02_so_sanh_chi_so_lr_vs_lgbm.png)
 
 ---
 
@@ -156,13 +156,13 @@ pip install -r requirements_web.txt
 *(Yêu cầu đã đặt dữ liệu thô vào `data/raw/` và tạo `data/processed/domains_3thang.csv` theo Mục 3.2)*
 
 ```powershell
-python dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/01_kiem_toan_du_lieu_va_leakage.py
-python dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/02_thuc_nghiem_mo_hinh.py
-python dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/03_ve_bieu_do.py
-python dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/04_tao_slide_pptx.py
+python cuoi_ky_outputs/phan_tich_cuoi_ky/01_kiem_toan_du_lieu_va_leakage.py
+python cuoi_ky_outputs/phan_tich_cuoi_ky/02_thuc_nghiem_mo_hinh.py
+python cuoi_ky_outputs/phan_tich_cuoi_ky/03_ve_bieu_do.py
+python cuoi_ky_outputs/phan_tich_cuoi_ky/04_tao_slide_pptx.py
 ```
 
-Xem chi tiết tại [`dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/HUONG_DAN_CHAY_LAI.md`](dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/HUONG_DAN_CHAY_LAI.md).
+Xem chi tiết tại [`cuoi_ky_outputs/phan_tich_cuoi_ky/HUONG_DAN_CHAY_LAI.md`](cuoi_ky_outputs/phan_tich_cuoi_ky/HUONG_DAN_CHAY_LAI.md).
 
 ### 5.3. Chạy dự đoán offline và Website demo Streamlit
 

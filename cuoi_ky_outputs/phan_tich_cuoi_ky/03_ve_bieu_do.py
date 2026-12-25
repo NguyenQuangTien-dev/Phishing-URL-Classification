@@ -1,12 +1,12 @@
-"""DT089 - Tao toan bo bieu do minh hoa PNG (300 DPI) tu so lieu thuc nghiem vua chay.
+"""Phishing URL Classification - Tao toan bo bieu do minh hoa PNG (300 DPI) tu so lieu thuc nghiem vua chay.
 
 Tat ca so lieu deu doc truc tiep tu ket qua cua:
   - 01_kiem_toan_du_lieu_va_leakage.py
   - 02_thuc_nghiem_mo_hinh.py
   - results/bai_bao_goc/doi_chieu_so_lieu_cong_bo/ (cho hinh doi chieu bai bao goc)
 
-Chay tu thu muc goc DT089_starter:
-    .\\.venv\\Scripts\\python.exe dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/03_ve_bieu_do.py
+Chay tu thu muc goc Phishing_URL_Classification:
+    .\\.venv\\Scripts\\python.exe cuoi_ky_outputs/phan_tich_cuoi_ky/03_ve_bieu_do.py
 """
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def plot_02_model_comparison(comp_df: pd.DataFrame) -> None:
 
     add_source_footer(
         fig,
-        f"Nguồn dữ liệu: Thực nghiệm DT089 (domains_3thang.csv, 13 đặc trưng từ vựng). Test FPR: LR = {lr_row['test_fpr']*100:.2f}%, LightGBM = {lgb_row['test_fpr']*100:.2f}%.",
+        f"Nguồn dữ liệu: Thực nghiệm Phân loại Phishing URL (domains_3thang.csv, 13 đặc trưng từ vựng). Test FPR: LR = {lr_row['test_fpr']*100:.2f}%, LightGBM = {lgb_row['test_fpr']*100:.2f}%.",
     )
     fig.tight_layout(rect=[0, 0.04, 1, 1])
     fig.savefig(FIG_DIR / "02_so_sanh_chi_so_lr_vs_lgbm.png")
@@ -233,7 +233,7 @@ def plot_03_confusion_matrices(comp_df: pd.DataFrame) -> None:
     fig.suptitle("Ma trận nhầm lẫn trên tập Test (n = 3.708; ngưỡng chọn tại Validation FPR ≤ 1%)", fontsize=13, fontweight="bold", y=0.98)
     add_source_footer(
         fig,
-        "Nguồn dữ liệu: Thực nghiệm DT089 trên domains_3thang.csv (724 mẫu PhishTank, 2.984 mẫu Tranco proxy trong tập Test). Tỷ lệ % tính theo hàng thực tế.",
+        "Nguồn dữ liệu: Thực nghiệm Phân loại Phishing URL trên domains_3thang.csv (724 mẫu PhishTank, 2.984 mẫu Tranco proxy trong tập Test). Tỷ lệ % tính theo hàng thực tế.",
     )
     fig.tight_layout(rect=[0, 0.05, 1, 0.93])
     fig.savefig(FIG_DIR / "03_ma_tran_nham_lan_lr_lgbm.png")
@@ -264,7 +264,7 @@ def plot_03_confusion_matrices(comp_df: pd.DataFrame) -> None:
             title_m,
             cmap,
         )
-        add_source_footer(fig_s, "Nguồn dữ liệu: Thực nghiệm DT089 (domains_3thang.csv, Test 01–15/10/2026).")
+        add_source_footer(fig_s, "Nguồn dữ liệu: Thực nghiệm Phân loại Phishing URL (domains_3thang.csv, Test 01–15/10/2026).")
         fig_s.tight_layout(rect=[0, 0.05, 1, 1])
         fig_s.savefig(FIG_DIR / fname)
         plt.close(fig_s)
@@ -345,7 +345,7 @@ def plot_04_pr_and_roc_curves(pred_df: pd.DataFrame, comp_df: pd.DataFrame) -> N
     fig.suptitle("Đường cong Precision–Recall và ROC: Logistic Regression vs LightGBM (seed=42)", fontsize=13, fontweight="bold", y=0.98)
     add_source_footer(
         fig,
-        "Nguồn dữ liệu: Thực nghiệm DT089 trên domains_3thang.csv (Test n = 3.708: 724 PhishTank, 2.984 Tranco proxy). Điểm tròn đánh dấu ngưỡng chọn tại Validation FPR ≤ 1%.",
+        "Nguồn dữ liệu: Thực nghiệm Phân loại Phishing URL trên domains_3thang.csv (Test n = 3.708: 724 PhishTank, 2.984 Tranco proxy). Điểm tròn đánh dấu ngưỡng chọn tại Validation FPR ≤ 1%.",
     )
     fig.tight_layout(rect=[0, 0.05, 1, 0.93])
     fig.savefig(FIG_DIR / "04_duong_cong_pr_va_roc.png")
@@ -400,7 +400,7 @@ def plot_05_seed_stability(seed_df: pd.DataFrame) -> None:
     fig.suptitle("Kiểm tra độ ổn định LightGBM qua 3 seed (42, 43, 44 – bật bagging & subsampling, cùng 1 tập chia)", fontsize=12.6, fontweight="bold", y=0.98)
     add_source_footer(
         fig,
-        "Nguồn dữ liệu: Thực nghiệm DT089 (domains_3thang.csv; subsample=0.80, subsample_freq=1, colsample_bytree=0.80). Lưu ý: 3 lần huấn luyện trên cùng tập chia, không phải 3 tập Test độc lập.",
+        "Nguồn dữ liệu: Thực nghiệm Phân loại Phishing URL (domains_3thang.csv; subsample=0.80, subsample_freq=1, colsample_bytree=0.80). Lưu ý: 3 lần huấn luyện trên cùng tập chia, không phải 3 tập Test độc lập.",
     )
     fig.tight_layout(rect=[0, 0.05, 1, 0.94])
     fig.savefig(FIG_DIR / "05_on_dinh_lightgbm_3_seed.png")

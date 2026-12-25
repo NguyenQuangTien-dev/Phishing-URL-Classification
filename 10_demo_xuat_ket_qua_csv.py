@@ -1,6 +1,6 @@
-"""DT089 - Demo URL analysis in VS Code and save each prediction to a CSV.
+"""Phishing URL Classification - Demo URL analysis in VS Code and save each prediction to a CSV.
 
-Place this file next to 03_predict.py inside DT089_starter.
+Place this file next to 03_predict.py inside Phishing_URL_Classification.
 Run: python 10_demo_xuat_ket_qua_csv.py
 Uses the existing 3-month model; does not open or visit submitted URLs.
 """
@@ -56,13 +56,13 @@ def save_row(url: str, data: dict[str, str]):
 
 def main():
     print("=" * 65)
-    print("DT089 - DU DOAN PHISHING TREN VS CODE + TU DONG XUAT CSV")
+    print("Phishing URL Classification - DU DOAN PHISHING TREN VS CODE + TU DONG XUAT CSV")
     print("Mo hinh: LightGBM | Bo du lieu nghien cuu 3 thang")
     print("Phan tich offline, KHONG mo hay truy cap URL duoc nhap.")
     print("Nhap 0 hoac exit de thoat.\n")
 
     if not PREDICT_SCRIPT.is_file():
-        print("LOI: Khong tim thay 03_predict.py. Hay de file nay trong DT089_starter.")
+        print("LOI: Khong tim thay 03_predict.py. Hay de file nay trong Phishing_URL_Classification.")
         return 1
     if not MODEL.is_file():
         print("LOI: Khong tim thay results/3thang/best_model.joblib.")

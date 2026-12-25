@@ -1,10 +1,10 @@
-"""DT089 - Kiem toan du lieu, Domain Leakage va rui ro thoi gian (Cuoi ky).
+"""Phishing URL Classification - Kiem toan du lieu, Domain Leakage va rui ro thoi gian (Cuoi ky).
 
 Chuong trinh chi doc du lieu hien co, KHONG sua doi du lieu goc, mo hinh cu
 hay truy cap bat ky URL nao tren mang.
 
-Chay tu thu muc goc DT089_starter:
-    .\\.venv\\Scripts\\python.exe dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/01_kiem_toan_du_lieu_va_leakage.py
+Chay tu thu muc goc Phishing_URL_Classification:
+    .\\.venv\\Scripts\\python.exe cuoi_ky_outputs/phan_tich_cuoi_ky/01_kiem_toan_du_lieu_va_leakage.py
 """
 from __future__ import annotations
 
@@ -329,7 +329,7 @@ def main() -> None:
 
     # Xuat bao cao dang van ban de doc nhanh
     lines = [
-        "DT089 - BAO CAO KIEM TOAN DU LIEU, DOMAIN LEAKAGE VA RUI RO THOI GIAN",
+        "Phishing URL Classification - BAO CAO KIEM TOAN DU LIEU, DOMAIN LEAKAGE VA RUI RO THOI GIAN",
         "=" * 78,
         f"Du lieu chinh: data/processed/domains_3thang.csv ({len(df_3m):,} mau)",
         f"  - PhishTank (label=1): {(df_3m['label'] == 1).sum():,}",

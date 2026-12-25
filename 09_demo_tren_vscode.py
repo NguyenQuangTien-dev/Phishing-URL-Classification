@@ -1,4 +1,4 @@
-"""DT089 - Demo du doan ten mien phishing trong VS Code Terminal.
+"""Phishing URL Classification - Demo du doan ten mien phishing trong VS Code Terminal.
 
 Su dung dung 03_predict.py va mo hinh results/3thang/best_model.joblib.
 Khong truy cap website; moi URL chi duoc phan tich offline boi ma nguon cu.
@@ -17,7 +17,7 @@ MODEL = PROJECT / 'results' / '3thang' / 'best_model.joblib'
 
 def main():
     print('=' * 66)
-    print('DT089 - PHAN LOAI PHISHING BANG AI (DEMO TREN VS CODE)')
+    print('Phishing URL Classification - PHAN LOAI PHISHING BANG AI (DEMO TREN VS CODE)')
     print('=' * 66)
     print('Mo hinh: LightGBM | Du lieu nghien cuu 3 thang')
     print('Phan tich offline ten mien; khong truy cap URL duoc nhap.')

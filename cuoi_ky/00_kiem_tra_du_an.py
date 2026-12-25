@@ -1,4 +1,4 @@
-"""Kiem tra file du an DT089; khong sua du lieu goc, khong truy cap URL."""
+"""Kiem tra file du an Phan loai Phishing URL; khong sua du lieu goc, khong truy cap URL."""
 from __future__ import annotations
 import csv
 import json
@@ -42,8 +42,8 @@ def inspect_csv(path: Path) -> dict:
 
 
 def main():
-    p = argparse.ArgumentParser(description='Kiem ke file DT089 (chi doc)')
-    p.add_argument('--project', default='.', help='Thu muc goc cua DT089_starter')
+    p = argparse.ArgumentParser(description='Kiem ke file du an (chi doc)')
+    p.add_argument('--project', default='.', help='Thu muc goc cua Phishing_URL_Classification')
     p.add_argument('--max-files', type=int, default=1200)
     args = p.parse_args()
     root = Path(args.project).resolve()
@@ -63,7 +63,7 @@ def main():
         if len(items) >= args.max_files:
             break
     report = {'inspected_at': datetime.now().astimezone().isoformat(), 'project': str(root), 'file_count': len(items), 'files': items}
-    out_dir = root / 'dt089_cuoi_ky_outputs'
+    out_dir = root / 'cuoi_ky_outputs'
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / 'kiem_ke_du_an.json'
     out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')

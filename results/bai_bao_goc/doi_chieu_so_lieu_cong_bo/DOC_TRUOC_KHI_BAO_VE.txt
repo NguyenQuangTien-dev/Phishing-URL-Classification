@@ -1,22 +1,22 @@
-DOI CHIEU CAC BANG SO LIEU CONG BO - DT089
-Nguon bai: Agarwal & Vasek (2026) Examining newly registered phishing domains at scale
-https://doi.org/10.1093/cybsec/tyag020
-
-BANG 1:
- - FQDN trong feed: 15,975
- - Ten mien duy nhat: 15,126
- - Ban ghi lap: 849
- - 190 TLD, 209 registrar, 395 AS, 34 CA, 58 thuong hieu
- - Khoang thoi gian: 05/07/2023 - 23/05/2024
-BANG 2:
- - Cong dong CDA theo 11 thang: 15,975
- - Cong dong APWG eCX theo 11 thang: 191,923
-BANG 3/4:
- - .com: 8,347 / 15,126 = 55.18% (trong bai 55.18%)
- - .top: 1,103 / 15,126 = 7.29% (trong bai 7.29%)
-
-QUAN TRONG:
- - Day la PHEP KIEM TRA va TAI DUNG tu cac SO LIEU TONG HOP da cong bo.
- - KHONG PHAI ket qua tu thong tin ten mien goc CDA va APWG.
- - Khong tu nhan da tai hien doc lap toan bo phuong phap neu chua co du lieu goc va tai nguyen lich su.
- - Du lieu PhishTank/Tranco 2026 va mo hinh LightGBM DT089 la nghien cuu MO RONG RIENG.
+DOI CHIEU CAC BANG SO LIEU CONG BO
+Nguon bai: Agarwal & Vasek (2026) Examining newly registered phishing domains at scale
+https://doi.org/10.1093/cybsec/tyag020
+
+BANG 1:
+ - FQDN trong feed: 15,975
+ - Ten mien duy nhat: 15,126
+ - Ban ghi lap: 849
+ - 190 TLD, 209 registrar, 395 AS, 34 CA, 58 thuong hieu
+ - Khoang thoi gian: 05/07/2023 - 23/05/2024
+BANG 2:
+ - Cong dong CDA theo 11 thang: 15,975
+ - Cong dong APWG eCX theo 11 thang: 191,923
+BANG 3/4:
+ - .com: 8,347 / 15,126 = 55.18% (trong bai 55.18%)
+ - .top: 1,103 / 15,126 = 7.29% (trong bai 7.29%)
+
+QUAN TRONG:
+ - Day la PHEP KIEM TRA va TAI DUNG tu cac SO LIEU TONG HOP da cong bo.
+ - KHONG PHAI ket qua tu thong tin ten mien goc CDA va APWG.
+ - Khong tu nhan da tai hien doc lap toan bo phuong phap neu chua co du lieu goc va tai nguyen lich su.
+ - Du lieu PhishTank/Tranco 2026 va mo hinh LightGBM cua nghien cuu la nghien cuu MO RONG RIENG.

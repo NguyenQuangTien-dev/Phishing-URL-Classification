@@ -1,6 +1,6 @@
-"""DT089 - Error analysis for the already trained, offline domain classifier.
+"""Phishing URL Classification - Error analysis for the already trained, offline domain classifier.
 
-Run from DT089_starter (VS Code Terminal):
+Run from Phishing_URL_Classification (VS Code Terminal):
     python 05_error_analysis.py
 
 This script NEVER opens any URLs or makes network requests. It reads only local
@@ -21,7 +21,7 @@ from features import domain_features
 
 
 def main():
-    parser = argparse.ArgumentParser(description='DT089: Phan tich du doan sai tren tap Test')
+    parser = argparse.ArgumentParser(description='Phishing URL Classification: Phan tich du doan sai tren tap Test')
     parser.add_argument('--data', default='data/processed/domains_3thang.csv')
     parser.add_argument('--model', default='results/3thang/best_model.joblib')
     parser.add_argument('--val-end', default='2026-09-30', help='Ngay ket thuc Validation, YYYY-MM-DD')
@@ -103,13 +103,13 @@ def main():
     ax.set_yticks([0, 1], ['Tranco proxy (0)', 'Phishing (1)'])
     ax.set_xlabel('Model prediction')
     ax.set_ylabel('Dataset label')
-    ax.set_title('DT089 - Test confusion matrix (3-month experiment)')
+    ax.set_title('Phishing URL Classification - Test confusion matrix (3-month experiment)')
     fig.tight_layout()
     fig.savefig(output / 'confusion_matrix.png', dpi=180)
     plt.close(fig)
 
     report = (
-        'DT089 - ERROR ANALYSIS ON TEST SET\n'
+        'Phishing URL Classification - ERROR ANALYSIS ON TEST SET\n'
         f'Model: {bundle.get("type", "unknown")}, seed={bundle.get("seed", "unknown")}\n'
         f'Data: {src_data}\n'
         f'Test n: {len(test)} (negatives {n}, positives {p})\n'

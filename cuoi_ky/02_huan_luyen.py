@@ -1,4 +1,4 @@
-"""Thuc nghiem DT089: baseline Logistic Regression vs LightGBM.
+"""Thuc nghiem Phan loai Phishing URL: baseline Logistic Regression vs LightGBM.
 - Nguon: dataset_clean.csv (url, label, observed_at [tuy chon])
 - Domain leakage: gop URL theo registered domain (tldextract PSL offline)
 - Split mac dinh domain; temporal-domain chi khi NGAY QUAN SAT CUA TUNG MAU tin cay
@@ -161,9 +161,9 @@ def metrics(y_true,proba):
 
 
 def main():
-    ap=argparse.ArgumentParser(description='Huấn luyện Logistic Regression & LightGBM - DT089')
+    ap=argparse.ArgumentParser(description='Huấn luyện Logistic Regression & LightGBM')
     ap.add_argument('--dataset',required=True,help='CSV co cot url,label va observed_at neu co')
-    ap.add_argument('--out',default='dt089_cuoi_ky_outputs/model_run',help='Thu muc moi cho bao cao')
+    ap.add_argument('--out',default='cuoi_ky_outputs/model_run',help='Thu muc moi cho bao cao')
     ap.add_argument('--split',choices=['domain','random','time-domain'],default='domain')
     ap.add_argument('--confirm-timestamps-reliable',action='store_true',help='Xac nhan observed_at la ngay QUAN SAT THUC cua tung URL')
     ap.add_argument('--seed',type=int,default=42)
@@ -211,7 +211,7 @@ def main():
            'conflicting_exact_urls_removed':conflicts,'split':splitinfo,'counts':counts,
            'domain_leakage':leakage,
            'feature_count':X.shape[1],
-           'caveats':['LightGBM va LR la thuc nghiem rieng DT089, KHONG phai mo hinh bai bao Agarwal/Vasek.',
+           'caveats':['LightGBM va LR la thuc nghiem rieng cua nghien cuu, KHONG phai mo hinh bai bao Agarwal/Vasek.',
                       'Neu nhan 0 lay tu Tranco, day la proxy benign khong duoc xac minh URL an toan.',
                       'Gia tri trong output chi la ket qua bo du lieu thuc te duoc truyen vao.']}
     out.mkdir(parents=True,exist_ok=False)
@@ -221,7 +221,7 @@ def main():
     summary=[]
     for row in evaluation:
         summary.append(f"{row['model']} / {row['split']}: P={row['precision']:.4f} R={row['recall']:.4f} F1={row['f1']:.4f} (n={row['samples']})")
-    output=f"{'='*65}\nTHUC NGHIEM DT089\n{'='*65}\nTach: {args.split}\nTrain: {counts['train']}\nValidation: {counts['validation']}\nTest: {counts['test']}\nDomain trung giua cac tap: {leakage}\n\n"+'\n'.join(summary)+'\n'
+    output=f"{'='*65}\nTHUC NGHIEM PHAN LOAI PHISHING URL\n{'='*65}\nTach: {args.split}\nTrain: {counts['train']}\nValidation: {counts['validation']}\nTest: {counts['test']}\nDomain trung giua cac tap: {leakage}\n\n"+'\n'.join(summary)+'\n'
     (out/'ket_qua_terminal.txt').write_text(output,encoding='utf-8')
     print(output)
     if args.split=='random' and any(leakage.values()):

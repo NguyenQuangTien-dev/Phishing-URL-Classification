@@ -1,7 +1,7 @@
-"""DT089: Xuất mẫu True Positive / False Negative từ Test sang Excel.
+"""Phishing URL Classification: Xuất mẫu True Positive / False Negative từ Test sang Excel.
 
 Không truy cập URL, không huấn luyện lại, không thay đổi tệp gốc.
-Chạy trong thư mục DT089_starter: python 11_xuat_mau_phishing_test.py
+Chạy trong thư mục Phishing_URL_Classification: python 11_xuat_mau_phishing_test.py
 Chỉ sử dụng thư viện chuẩn Python, không cần pip install.
 """
 
@@ -18,7 +18,7 @@ from xml.etree import ElementTree as ET
 
 BASE = Path(__file__).resolve().parent
 DEFAULT_SOURCE = BASE / "results" / "3thang" / "error_analysis" / "test_predictions.csv"
-DEFAULT_OUTPUT = BASE / "results" / "3thang" / "error_analysis" / "DT089_Phan_Tich_Phishing_Test.xlsx"
+DEFAULT_OUTPUT = BASE / "results" / "3thang" / "error_analysis" / "Phan_Tich_Phishing_Test.xlsx"
 N_MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 N_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 N_PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
@@ -218,7 +218,7 @@ def export_xlsx(path, sheets):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Xuất minh họa mẫu phishing TP và FN từ kết quả Test của DT089")
+    parser = argparse.ArgumentParser(description="Xuất minh họa mẫu phishing TP và FN từ kết quả Test của nghiên cứu")
     parser.add_argument("--input", default=str(DEFAULT_SOURCE), help="Đường dẫn file test_predictions.csv")
     parser.add_argument("--out", default=str(DEFAULT_OUTPUT), help="Đường dẫn .xlsx sẽ tạo")
     parser.add_argument("--limit", type=int, default=20, help="Số mẫu minh họa mỗi nhóm (mặc định 20)")
@@ -241,7 +241,7 @@ def main():
     print("LUU Y: Tranco la nhom doi chung, khong phai chung nhan ten mien an toan.")
 
     summary = [
-        ["DT089 - TONG QUAN KET QUA TEST", "Gia tri"],
+        ["Phishing URL Classification - TONG QUAN KET QUA TEST", "Gia tri"],
         ["Tep nguon", str(path.relative_to(BASE)) if path.is_relative_to(BASE) else str(path)],
         ["So mau doc duoc", len(records)],
         ["So dong bo qua", skipped],

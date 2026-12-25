@@ -1,4 +1,4 @@
-"""DT089 - DOI CHIEU SO LIEU DA CONG BO (KHONG PHAI TAI LAP DU LIEU GOC)
+"""Phishing URL Classification - DOI CHIEU SO LIEU DA CONG BO (KHONG PHAI TAI LAP DU LIEU GOC)
 
 Paper: Agarwal & Vasek (2026), Examining newly registered phishing domains at scale.
 DOI: https://doi.org/10.1093/cybsec/tyag020
@@ -120,7 +120,7 @@ def main():
     diagram(OUT/'Bieu_do_Bang_3_TLD.svg', [x[0] for x in TLDS], [x[1] for x in TLDS],
             'Thống kê TLD – Bảng 3')
 
-    report=f'''DOI CHIEU CAC BANG SO LIEU CONG BO - DT089
+    report=f'''DOI CHIEU CAC BANG SO LIEU CONG BO
 Nguon bai: Agarwal & Vasek (2026) Examining newly registered phishing domains at scale
 {DOI}
 
@@ -141,7 +141,7 @@ QUAN TRONG:
  - Day la PHEP KIEM TRA va TAI DUNG tu cac SO LIEU TONG HOP da cong bo.
  - KHONG PHAI ket qua tu thong tin ten mien goc CDA va APWG.
  - Khong tu nhan da tai hien doc lap toan bo phuong phap neu chua co du lieu goc va tai nguyen lich su.
- - Du lieu PhishTank/Tranco 2026 va mo hinh LightGBM DT089 la nghien cuu MO RONG RIENG.
+ - Du lieu PhishTank/Tranco 2026 va mo hinh LightGBM cua nghien cuu la nghien cuu MO RONG RIENG.
 '''
     (OUT/'DOC_TRUOC_KHI_BAO_VE.txt').write_text(report,encoding='utf-8')
     print(report)

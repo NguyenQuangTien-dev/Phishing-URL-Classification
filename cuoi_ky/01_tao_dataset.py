@@ -1,4 +1,4 @@
-"""Tao dataset thanh vien cho DT089 tu PhishTank va Tranco.
+"""Tao dataset thanh vien cho nghien cuu Phan loai Phishing URL tu PhishTank va Tranco.
 Luu y: Tranco chi la proxy nhan am; khong phai nhan benign da xac minh.
 Khong goi mang, khong truy cap URL; bao toan tep dau vao.
 """
@@ -63,7 +63,7 @@ def main():
     ap = argparse.ArgumentParser(description='Tao CSV dataset tu PhishTank/Tranco, khong ghi de tep goc.')
     ap.add_argument('--phish', required=True, help='File CSV PhishTank')
     ap.add_argument('--tranco', required=True, help='File CSV Tranco')
-    ap.add_argument('--out', default='dt089_cuoi_ky_outputs/dataset_clean.csv')
+    ap.add_argument('--out', default='cuoi_ky_outputs/dataset_clean.csv')
     ap.add_argument('--tranco-limit', type=int, default=30000)
     args = ap.parse_args()
     outfile = Path(args.out)

@@ -1,4 +1,4 @@
-"""DT089 - Thuc nghiem cuoi ky: So sanh Logistic Regression va LightGBM (3 seed).
+"""Phishing URL Classification - Thuc nghiem cuoi ky: So sanh Logistic Regression va LightGBM (3 seed).
 
 Quy tac nghiem ngat:
 - Giu nguyen du lieu goc, KHONG ghi de 01_prepare.py, 02_train.py, best_model.joblib
@@ -11,8 +11,8 @@ Quy tac nghiem ngat:
   (colsample_bytree=0.8) nhat quan cho ca so sanh chinh (seed=42) va phan tich
   do on dinh 3 seed (42, 43, 44), KHONG tron ket qua giua cac cau hinh khac nhau.
 
-Chay tu thu muc goc DT089_starter:
-    .\\.venv\\Scripts\\python.exe dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/02_thuc_nghiem_mo_hinh.py
+Chay tu thu muc goc Phishing_URL_Classification:
+    .\\.venv\\Scripts\\python.exe cuoi_ky_outputs/phan_tich_cuoi_ky/02_thuc_nghiem_mo_hinh.py
 """
 from __future__ import annotations
 
@@ -430,7 +430,7 @@ def main() -> None:
     )
 
     # In tom tat ro rang ra terminal
-    print("DT089 - KET QUA THUC NGHIEM CUOI KY (KHONG GHI DE FILE CU)")
+    print("Phishing URL Classification - KET QUA THUC NGHIEM CUOI KY (KHONG GHI DE FILE CU)")
     print("=" * 78)
     print(f"Split: Train={len(train)} | Validation={len(val)} | Test={len(test)} | Domain/eTLD+1 overlap=0")
     print("\n1. SO SANH TREN TAP TEST (Nguong chon tren Validation voi FPR muc tieu <= 1%):")

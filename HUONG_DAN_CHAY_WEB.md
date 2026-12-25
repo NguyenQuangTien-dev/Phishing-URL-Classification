@@ -1,15 +1,15 @@
-# WEBSITE DEMO DT089 – Phishing URL Detector
+# WEBSITE DEMO – Phishing URL Detector
 
 ## 1. Đưa file vào đúng chỗ
 
-Giải nén file ZIP bổ sung này. Chép **toàn bộ nội dung bên trong** gồm `app.py`, `requirements_web.txt`, `CHAY_WEB.bat`, và thư mục `.streamlit` vào thư mục dự án **`DT089_starter`** đã làm từ đầu.
+Giải nén file ZIP bổ sung này. Chép **toàn bộ nội dung bên trong** gồm `app.py`, `requirements_web.txt`, `CHAY_WEB.bat`, và thư mục `.streamlit` vào thư mục dự án **`Phishing_URL_Classification`** đã làm từ đầu.
 
 **Không xóa** các file hiện có, đặc biệt là `features.py`, `.venv` và `results/3thang/best_model.joblib`.
 
 Kiểm tra vị trí cần có:
 
 ```text
-DT089_starter/
+Phishing_URL_Classification/
   app.py
   features.py
   01_prepare.py
@@ -30,7 +30,7 @@ DT089_starter/
 
 ## 2. Cài Streamlit (chỉ cần một lần)
 
-Mở VS Code tại `DT089_starter` → Terminal → New Terminal. Nếu Terminal chưa có dấu `(.venv)` thì nhập:
+Mở VS Code tại `Phishing_URL_Classification` → Terminal → New Terminal. Nếu Terminal chưa có dấu `(.venv)` thì nhập:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1

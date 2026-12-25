@@ -1,6 +1,6 @@
-"""DT089 - Ba lan huan luyen LightGBM co lay mau ngau nhien.
+"""Phishing URL Classification - Ba lan huan luyen LightGBM co lay mau ngau nhien.
 
-Chay tai thu muc goc DT089_starter:
+Chay tai thu muc goc Phishing_URL_Classification:
     python 08_thu_nghiem_3_seed.py
 
 Thiet ke: cung mot phep chia theo moc thoi gian, 3 seed [42,43,44],
@@ -129,7 +129,7 @@ def main():
         }
     (output / "thong_ke_3_seed.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     caveats = (
-        "DT089 - Ghi chu 3 lan huan luyen LightGBM\n"
+        "Phishing URL Classification - Ghi chu 3 lan huan luyen LightGBM\n"
         "- Moi lan su dung cung du lieu va chia tap theo thang 08/09/10-2026.\n"
         "- Co bat subsample=0.8, subsample_freq=1 va colsample_bytree=0.8 nen seed anh huong den viec lay mau.\n"
         "- Nguong moi lan duoc chon tren Validation voi FPR muc tieu 1%; Test khong dung de chon nguong.\n"

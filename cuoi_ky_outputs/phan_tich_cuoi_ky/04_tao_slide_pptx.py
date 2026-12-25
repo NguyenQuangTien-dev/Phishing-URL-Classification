@@ -1,12 +1,12 @@
-"""DT089 - Tao slide trinh chieu cuoi ky (.pptx, 14 trang, chinh sua truc tiep duoc).
+"""Phishing URL Classification - Tao slide trinh chieu cuoi ky (.pptx, 14 trang, chinh sua truc tiep duoc).
 
 Bo cuc hoc thuat toi gian nhu bai bao cao sinh vien:
   - Khong dung Canva, khong do hoa trang tri ruom ra.
   - Su dung bang native cua PowerPoint, hop van ban chinh sua truc tiep
     va cac bieu do PNG 300 DPI vua tao tu so lieu thuc nghiem that.
 
-Chay tu thu muc goc DT089_starter:
-    .\\.venv\\Scripts\\python.exe dt089_cuoi_ky_outputs/phan_tich_cuoi_ky/04_tao_slide_pptx.py
+Chay tu thu muc goc Phishing_URL_Classification:
+    .\\.venv\\Scripts\\python.exe cuoi_ky_outputs/phan_tich_cuoi_ky/04_tao_slide_pptx.py
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent
 AUDIT_DIR = BASE_DIR / "ket_qua" / "audit"
 MODEL_DIR = BASE_DIR / "ket_qua" / "mo_hinh"
 FIG_DIR = BASE_DIR / "bieu_do"
-OUT_PPTX = BASE_DIR / "BAO_CAO_CUOI_KY_DT089.pptx"
+OUT_PPTX = BASE_DIR / "BAO_CAO_CUOI_KY.pptx"
 
 NAVY = RGBColor(0x1B, 0x36, 0x5D)
 TEAL = RGBColor(0x1F, 0x7A, 0x8C)
@@ -72,7 +72,7 @@ def add_header(slide, title: str, subtitle: str, page_no: int, total_pages: int 
     ftf = ft.text_frame
     ftf.margin_left = ftf.margin_top = ftf.margin_right = ftf.margin_bottom = 0
     fp = ftf.paragraphs[0]
-    fp.text = f"Đề tài DT089 – Phân loại Phishing URL theo thời gian và tránh Domain Leakage   |   Trang {page_no}/{total_pages}"
+    fp.text = f"Đề tài: Phân loại Phishing URL theo thời gian và tránh Domain Leakage   |   Trang {page_no}/{total_pages}"
     fp.font.name = FONT_NAME
     fp.font.size = Pt(9.5)
     fp.font.color.rgb = TEXT_MUTED
@@ -188,7 +188,7 @@ def main() -> None:
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "BÁO CÁO KẾT QUẢ THỰC NGHIỆM CUỐI KỲ – ĐỀ TÀI DT089"
+    p.text = "BÁO CÁO KẾT QUẢ THỰC NGHIỆM CUỐI KỲ – PHÂN LOẠI PHISHING URL"
     p.font.name = FONT_NAME
     p.font.size = Pt(16)
     p.font.bold = True
@@ -240,7 +240,7 @@ def main() -> None:
 
     # --- SLIDE 2: BOI CANH & MUC TIEU ---
     s2 = prs.slides.add_slide(blank)
-    add_header(s2, "1. Bối cảnh và mục tiêu nghiên cứu", "Đặt vấn đề về Domain Leakage, Temporal Leakage và phạm vi thực nghiệm DT089", 2)
+    add_header(s2, "1. Bối cảnh và mục tiêu nghiên cứu", "Đặt vấn đề về Domain Leakage, Temporal Leakage và phạm vi thực nghiệm Phân loại Phishing URL", 2)
     add_bullets(
         s2,
         0.65,
@@ -320,7 +320,7 @@ def main() -> None:
             ("Rủi ro Look-ahead Filtering (01_prepare.py)", "Loại domain Tranco có mặt trong TOÀN BỘ snapshot PhishTank trước khi chia thời gian (10 domain bị loại trên 9.000 mẫu Tranco; trong snapshot này 0 ca nộp lần đầu sau list_date nhưng vẫn dùng snapshot tương lai tháng 10/2026)."),
             ("Khác biệt bản chất mốc thời gian", "PhishTank dùng submission_time rải đều 76 ngày (chịu survivorship bias vì chỉ giữ URL còn sống tới 15/10); Tranco dùng list_date khiến 100% nhãn 0 dồn vào đúng 3 ngày (15/08, 15/09, 14/10/2026)."),
             ("Nhãn proxy Tranco", "Tranco chỉ phản ánh độ phổ biến, không phải tập URL hợp pháp xác minh độc lập; tồn tại rủi ro source/selection bias."),
-            ("Định vị phương pháp", "Thực nghiệm DT089 được báo cáo là đánh giá thăm dò trên dữ liệu hiện có, không tạo timestamp giả và không tuyên bố đã giải quyết hoàn toàn Temporal Leakage."),
+            ("Định vị phương pháp", "Thực nghiệm Phân loại Phishing URL được báo cáo là đánh giá thăm dò trên dữ liệu hiện có, không tạo timestamp giả và không tuyên bố đã giải quyết hoàn toàn Temporal Leakage."),
         ],
         font_size=12.5,
     )
@@ -536,7 +536,7 @@ def main() -> None:
         12.23,
         1.15,
         [
-            ("Đối chiếu Bảng 1–3", "Bài báo gốc ghi nhận 15.975 FQDN (15.126 tên miền duy nhất, 190 TLD, 209 registrar, 395 AS, 34 CA, 58 thương hiệu) từ 07/2023–05/2024; .com chiếm 55,18% và .top 7,29%. Trên PhishTank DT089 (2026), .com cũng dẫn đầu (36,07%) cùng các gTLD giá rẻ (.sbs, .info, .cfd, .top)."),
+            ("Đối chiếu Bảng 1–3", "Bài báo gốc ghi nhận 15.975 FQDN (15.126 tên miền duy nhất, 190 TLD, 209 registrar, 395 AS, 34 CA, 58 thương hiệu) từ 07/2023–05/2024; .com chiếm 55,18% và .top 7,29%. Trên PhishTank thực nghiệm (2026), .com cũng dẫn đầu (36,07%) cùng các gTLD giá rẻ (.sbs, .info, .cfd, .top)."),
         ],
         font_size=11.3,
     )
@@ -550,32 +550,32 @@ def main() -> None:
         1.15,
         12.23,
         5.70,
-        ["Công trình & DOI / Link", "Phương pháp & Kết quả chính", "Hạn chế & Liên hệ trực tiếp với DT089"],
+        ["Công trình & DOI / Link", "Phương pháp & Kết quả chính", "Hạn chế & Liên hệ trực tiếp với nghiên cứu"],
         [
             [
                 "Ma et al. (2009), ACM KDD\nDOI: 10.1145/1557019.1557153",
                 "Đặc trưng từ vựng URL + host/WHOIS với LR, SVM; đạt độ chính xác 95%–99% và FPR thấp.",
-                "Cần tra cứu WHOIS/DNS trực tuyến. Là cơ sở chọn đặc trưng từ vựng ngoại tuyến & LR baseline trong DT089.",
+                "Cần tra cứu WHOIS/DNS trực tuyến. Là cơ sở chọn đặc trưng từ vựng ngoại tuyến & LR baseline trong nghiên cứu.",
             ],
             [
                 "Hao et al. (2016), ACM CCS\nDOI: 10.1145/2976749.2978317",
                 "PREDATOR: 22 đặc trưng tại thời điểm đăng ký; Recall ~70% tại FPR < 0,35%, Precision > 80,95%.",
-                "Cần nhật ký đăng ký cấp registry. Lý giải khoảng trống Recall (~32,5%) khi DT089 chỉ dùng 13 biến từ vựng.",
+                "Cần nhật ký đăng ký cấp registry. Lý giải khoảng trống Recall (~32,5%) khi Phishing URL Classification chỉ dùng 13 biến từ vựng.",
             ],
             [
                 "Le Pochat et al. (2019), NDSS\nDOI: 10.14722/ndss.2019.23386",
                 "Xây dựng danh sách Tranco tổng hợp 30 ngày ổn định và chống thao túng hơn Alexa/Umbrella.",
-                "Đo độ phổ biến, không chứng minh an toàn. Cơ sở khẳng định nhãn 0 Tranco trong DT089 chỉ là nhãn proxy.",
+                "Đo độ phổ biến, không chứng minh an toàn. Cơ sở khẳng định nhãn 0 Tranco trong nghiên cứu chỉ là nhãn proxy.",
             ],
             [
                 "Pendlebury et al. (2019), USENIX\nDOI: 10.48550/arXiv.1807.07838",
                 "TESSERACT: chỉ ra spatial/temporal bias làm hiệu năng giảm mạnh (>50%) khi đánh giá đúng thời gian; đề xuất AUT.",
-                "Cần mốc thời gian đồng nhất cho cả hai lớp. Căn cứ để DT089 không tuyên bố temporal generalization khi dữ liệu lệch mốc.",
+                "Cần mốc thời gian đồng nhất cho cả hai lớp. Căn cứ để Phishing URL Classification không tuyên bố temporal generalization khi dữ liệu lệch mốc.",
             ],
             [
                 "Arp et al. (2022), USENIX Sec.\nusenix.org/.../arp",
                 "Tổng hợp 10 cạm bẫy ML trong an ninh mạng (data snooping, sampling bias, base-rate fallacy) qua 30 bài báo.",
-                "Áp dụng trực tiếp vào audit DT089: phát hiện look-ahead filtering, source bias và ràng buộc ngưỡng FPR ≤ 1% trên Val.",
+                "Áp dụng trực tiếp vào kiểm toán thực nghiệm: phát hiện look-ahead filtering, source bias và ràng buộc ngưỡng FPR ≤ 1% trên Val.",
             ],
         ],
         col_widths=[3.15, 4.35, 4.73],

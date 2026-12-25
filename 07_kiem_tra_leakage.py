@@ -1,7 +1,7 @@
-"""DT089: audit of domain identity and temporal/source limitations.
+"""Phishing URL Classification: audit of domain identity and temporal/source limitations.
 
 Offline diagnostic only: DOES NOT alter datasets, trained models, or access URLs.
-Run from DT089_starter: python 07_kiem_tra_leakage.py
+Run from Phishing_URL_Classification: python 07_kiem_tra_leakage.py
 """
 import argparse
 from pathlib import Path
@@ -21,7 +21,7 @@ def count_table(data, keys):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="DT089 offline leakage/temporal audit")
+    parser = argparse.ArgumentParser(description="Offline leakage/temporal audit")
     parser.add_argument("--data", default="data/processed/domains_3thang.csv")
     parser.add_argument("--train-end", default="2026-08-31")
     parser.add_argument("--val-end", default="2026-09-30")
@@ -79,7 +79,7 @@ def main():
     neg_by_date.to_csv(out / "ngay_ghi_nhan_nhan_0.csv", index=False, encoding="utf-8-sig")
 
     report = [
-        "DT089 - BAO CAO KIEM TRA RUI RO LEAKAGE VA SAI LECH THOI GIAN",
+        "Phishing URL Classification - BAO CAO KIEM TRA RUI RO LEAKAGE VA SAI LECH THOI GIAN",
         "(Chuong trinh chi doc du lieu, khong sua data/model, khong mo URL)",
         "",
         line("Nguon file", str(input_path)),

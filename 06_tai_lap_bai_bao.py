@@ -1,4 +1,4 @@
-"""DT089 - Tai hien CO CHON LOC phep thong ke phan bo TLD trong bai bao.
+"""Phishing URL Classification - Tai hien CO CHON LOC phep thong ke phan bo TLD trong bai bao.
 
 Bai tham chieu: Agarwal & Vasek (2026), "Examining newly registered
 phishing domains at scale", Journal of Cybersecurity, DOI:10.1093/cybsec/tyag020.
@@ -7,7 +7,7 @@ Tuyet doi KHONG coi file PhishTank la tap 'newly registered domains':
 PhishTank co the gom ca website hop phap bi xam nhap. Tranco chi la nhom
 negative proxy, KHONG phai nhan an toan da duoc kiem chung.
 
-Cach chay (tai thu muc DT089_starter):
+Cach chay (tai thu muc Phishing_URL_Classification):
     python 06_tai_lap_bai_bao.py
 
 Chi doc tep CSV offline, khong ket noi den domain/URL nghi van.
@@ -34,13 +34,13 @@ def get_suffix(domain):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Thong ke TLD - tai lap co chon loc DT089')
+    parser = argparse.ArgumentParser(description='Thong ke TLD - tai lap co chon loc')
     parser.add_argument('--input', default='data/processed/domains_3thang.csv')
     parser.add_argument('--out', default='results/3thang/paper_reproduction')
     args = parser.parse_args()
     source = Path(args.input)
     if not source.exists():
-        raise SystemExit(f'Khong tim thay {source}. Hay chay lenh trong thu muc DT089_starter.')
+        raise SystemExit(f'Khong tim thay {source}. Hay chay lenh trong thu muc Phishing_URL_Classification.')
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -70,7 +70,7 @@ def main():
     comp.round(3).to_csv(out / 'top10_tld_doi_chieu.csv', encoding='utf-8-sig')
 
     ax = comp.plot(kind='bar', figsize=(11, 5.5), width=.78)
-    ax.set_title('DT089: TLD Pho Bien Trong Hai Nhom Du Lieu (08-10/2026)')
+    ax.set_title('Phishing URL Classification: TLD Pho Bien Trong Hai Nhom Du Lieu (08-10/2026)')
     ax.set_ylabel('Ty le trong tung nhom (%)')
     ax.set_xlabel('Duoi ten mien (public suffix)')
     ax.tick_params(axis='x', rotation=35)
@@ -90,7 +90,7 @@ def main():
                                 'dot_com_count': com, 'dot_com_percent': round(com * 100 / n, 3)}
     (out / 'thong_ke.json').write_text(json.dumps(breakdown, ensure_ascii=False, indent=2), encoding='utf-8')
     lines = [
-        'DT089 - TAI LAP CO CHON LOC (THONG KE PHAN BO TLD)',
+        'Phishing URL Classification - TAI LAP CO CHON LOC (THONG KE PHAN BO TLD)',
         'Bai tham chieu: Agarwal & Vasek, Journal of Cybersecurity (2026), DOI: 10.1093/cybsec/tyag020.',
         'Nghien cuu goc: 15.126 ten mien phishing MOI DANG KY, tap du lieu cua doi tac 2023-2024.',
         'Phan tai hien: trich xuat public suffix va thong ke tan suat / ty le TLD nhu muc TLDs cua bai bao.',

@@ -1,4 +1,4 @@
-"""DT089 • Local phishing-domain demo, using the trained model only.
+"""Phishing URL Classification • Local phishing-domain demo, using the trained model only.
 
 No DNS or HTTP requests are made to submitted URLs. Run using:
     python -m streamlit run app.py
@@ -23,7 +23,7 @@ PREFERRED = ROOT / "results" / "3thang"
 FALLBACK = ROOT / "results"
 
 st.set_page_config(
-    page_title="DT089 | Phishing URL Detector",
+    page_title="Phishing URL Detector",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -153,7 +153,7 @@ model_file = folder / "best_model.joblib"
 if not model_file.is_file():
     st.error("Chưa tìm thấy mô hình AI đã huấn luyện.")
     st.code("results/3thang/best_model.joblib", language="text")
-    st.info("Hãy chạy ứng dụng trong thư mục DT089_starter có sẵn results/3thang/. Không cần huấn luyện lại.")
+    st.info("Hãy chạy ứng dụng trong thư mục Phishing_URL_Classification có sẵn results/3thang/. Không cần huấn luyện lại.")
     st.stop()
 
 try:
@@ -169,7 +169,7 @@ split = read_json(folder / "split_statistics.json", {})
 model_name = bundle.get("type", "Machine Learning")
 
 with st.sidebar:
-    st.markdown("## 🛡️ DT089")
+    st.markdown("## 🛡️ Phishing URL Detector")
     st.caption("AN TOÀN & BẢO MẬT HỆ THỐNG THÔNG TIN")
     st.markdown("---")
     st.markdown("**Trạng thái ứng dụng**")
@@ -183,7 +183,7 @@ with st.sidebar:
     st.caption("Mô hình học thuật. Kết quả KHÔNG xác nhận một liên kết chắc chắn an toàn hoặc nguy hiểm.")
 
 st.markdown(
-    '<div class="hero"><div class="overline">DEMO AN TOÀN THÔNG TIN · DT089</div>'
+    '<div class="hero"><div class="overline">DEMO AN TOÀN THÔNG TIN · PHISHING URL DETECTOR</div>'
     '<h1>🛡️ Phishing URL Detector</h1>'
     '<p>Hệ thống phân tích dấu hiệu tên miền phishing bằng Machine Learning. '
     'Kiểm tra URL mà không truy cập trang web, trực quan hóa kết quả và xem thực nghiệm của đồ án.</p></div>',
@@ -297,7 +297,7 @@ with tab_stats:
         st.info("Chưa có ma trận nhầm lẫn. Hãy chạy python 05_error_analysis.py")
 
 with tab_about:
-    st.markdown("### Phương pháp xây dựng DT089")
+    st.markdown("### Phương pháp xây dựng hệ thống")
     st.markdown("""
 **Dữ liệu:** PhishTank (mẫu URL phishing đã xác minh còn hoạt động trong bản tải) và Tranco (danh sách tên miền phổ biến dùng làm nhóm đối chứng).
 
@@ -322,4 +322,4 @@ with tab_about:
     st.markdown('<div class="info-card"><h3>📚 Gợi ý khi trình bày với thầy</h3><p>Cho thầy xem chức năng nhập URL, giải thích điểm mô hình và ngưỡng 0.01 FPR trên tập Validation; tiếp đó mở trang Kết quả thực nghiệm và chỉ rõ hạn chế về lệch nhãn và thời gian. Không nên khẳng định đây là sản phẩm bảo mật triển khai thực tế.</p></div>', unsafe_allow_html=True)
 
 st.markdown("---")
-st.caption("DT089 · Phishing URL Detector · Local research prototype · Không truy cập URL được nhập")
+st.caption("Phishing URL Detector · Local research prototype · Không truy cập URL được nhập")

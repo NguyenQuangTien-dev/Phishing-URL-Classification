@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
-  echo KHONG TIM THAY .venv - hay dat file vao thu muc DT089_starter.
+  echo KHONG TIM THAY .venv - hay dat file vao thu muc Phishing_URL_Classification.
   pause
   exit /b 1
 )

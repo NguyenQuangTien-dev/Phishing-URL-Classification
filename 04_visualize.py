@@ -1,4 +1,4 @@
-"""DT089 — Export charts from saved real-data experiment results.
+"""Phishing URL Classification — Export charts from saved real-data experiment results.
 
 Reads existing local files only. Does NOT visit any URL, train a model,
 or overwrite existing experiment metrics.
@@ -32,7 +32,7 @@ def save(fig, path: Path) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description='DT089 - create research figures from local CSVs')
+    p = argparse.ArgumentParser(description='Phishing URL Classification - create research figures from local CSVs')
     p.add_argument('--data', default='data/processed/domains_3thang.csv')
     p.add_argument('--metrics', default='results/3thang/metrics.csv')
     p.add_argument('--out', default='results/3thang/figures')
@@ -42,7 +42,7 @@ def main() -> None:
     out = Path(args.out)
     for file in (data_path, metrics_path):
         if not file.exists():
-            raise SystemExit(f'ERROR: Cannot find {file}. Are you in DT089_starter?')
+            raise SystemExit(f'ERROR: Cannot find {file}. Are you in Phishing_URL_Classification?')
     out.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(data_path)
     required_data = {'timestamp', 'label', 'domain'}
@@ -79,7 +79,7 @@ def main() -> None:
     ax.bar(xmonths + width / 2, counts.iloc[:, 1], width, label=counts.columns[1])
     ax.set_xticks(xmonths, counts.index.tolist())
     ax.set_ylabel('Number of domains')
-    ax.set_title('DT089 - Domain counts by month and source label')
+    ax.set_title('Phishing URL Classification - Domain counts by month and source label')
     ax.legend(loc='best')
     ax.grid(axis='y', alpha=.2)
     save(fig, out / '01_so_luong_ten_mien_theo_thang.png')
@@ -91,7 +91,7 @@ def main() -> None:
     ax.bar_label(bars, fmt='%.4f', padding=3)
     ax.set_ylim(0, max(.8, np.max(v) * 1.18))
     ax.set_ylabel('Average precision / PR-AUC')
-    ax.set_title('DT089 - Test PR-AUC (same test split)')
+    ax.set_title('Phishing URL Classification - Test PR-AUC (same test split)')
     ax.grid(axis='y', alpha=.2)
     save(fig, out / '02_so_sanh_PR_AUC.png')
 
@@ -103,7 +103,7 @@ def main() -> None:
     ax.axhline(1.0, linestyle='--', linewidth=1.5, label='FPR target = 1%')
     ax.set_ylim(0, max(1.6, float(np.max(fpr_pct) * 1.25)))
     ax.set_ylabel('Test false positive rate (%)')
-    ax.set_title('DT089 - Observed test FPR')
+    ax.set_title('Phishing URL Classification - Observed test FPR')
     ax.legend(loc='best')
     ax.grid(axis='y', alpha=.2)
     save(fig, out / '03_so_sanh_FPR.png')
@@ -115,7 +115,7 @@ def main() -> None:
     ax.bar_label(bars, fmt='%.2f%%', padding=3)
     ax.set_ylim(0, max(45, float(np.max(recall_pct) * 1.25)))
     ax.set_ylabel('Test phishing recall (%)')
-    ax.set_title('DT089 - Recall at validation-selected threshold')
+    ax.set_title('Phishing URL Classification - Recall at validation-selected threshold')
     ax.grid(axis='y', alpha=.2)
     save(fig, out / '04_so_sanh_Recall.png')
 
@@ -129,7 +129,7 @@ def main() -> None:
     ax.set_xticks(half_x, ['First half of Test', 'Second half of Test'])
     ax.set_ylim(0, 1)
     ax.set_ylabel('Average precision / PR-AUC')
-    ax.set_title('DT089 - Descriptive Test PR-AUC, not proven temporal drift')
+    ax.set_title('Phishing URL Classification - Descriptive Test PR-AUC, not proven temporal drift')
     ax.legend(loc='best')
     ax.grid(axis='y', alpha=.2)
     save(fig, out / '05_PR_AUC_hai_nua_Test.png')
@@ -142,7 +142,7 @@ def main() -> None:
     bars = ax.bar(tranco_dates.index.tolist(), tranco_dates.to_numpy())
     ax.bar_label(bars, padding=3)
     ax.set_ylabel('Number of Tranco proxy domains')
-    ax.set_title('DT089 - Tranco samples concentrated on list dates')
+    ax.set_title('Phishing URL Classification - Tranco samples concentrated on list dates')
     ax.grid(axis='y', alpha=.2)
     save(fig, out / '06_ngay_danh_sach_Tranco.png')
 
@@ -153,7 +153,7 @@ def main() -> None:
     select = [c for c in select if c in comparison.columns]
     comparison[select].to_csv(out / 'bang_tom_tat_ket_qua.csv', index=False, encoding='utf-8-sig')
     note = textwrap.dedent('''\
-    DT089 - NOTES FOR RESEARCH REPORT
+    Phishing URL Classification - NOTES FOR RESEARCH REPORT
     ==================================
     1. PhishTank timestamp: original URL submission time. This data is a snapshot
        of URLs still online on download day, with survivorship/selection bias.
