@@ -1,10 +1,10 @@
-# Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage
+# Phân loại tên miền phishing bằng học máy theo thời gian và hạn chế Domain Leakage
 
 - **Họ và tên:** Nguyễn Quang Tiến
 - **MSSV:** 1150070044
 - **Lớp:** 11_TTMT
 
-Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **Phân loại Phishing URL theo thời gian và hạn chế Domain Leakage**.
+Kho mã nguồn và kết quả thực nghiệm cuối kỳ cho đề tài **Phân loại tên miền phishing bằng học máy theo thời gian và hạn chế Domain Leakage**.
 
 > **Lưu ý an toàn & phạm vi khoa học:**
 > - Toàn bộ chương trình phân tích **ngoại tuyến trên chuỗi tên miền** (`eTLD+1`), **tuyệt đối không gửi yêu cầu DNS/HTTP hay truy cập bất kỳ URL phishing nào**.
