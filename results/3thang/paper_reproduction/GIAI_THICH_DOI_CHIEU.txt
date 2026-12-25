@@ -1,0 +1,17 @@
+DT089 - TAI LAP CO CHON LOC (THONG KE PHAN BO TLD)
+Bai tham chieu: Agarwal & Vasek, Journal of Cybersecurity (2026), DOI: 10.1093/cybsec/tyag020.
+Nghien cuu goc: 15.126 ten mien phishing MOI DANG KY, tap du lieu cua doi tac 2023-2024.
+Phan tai hien: trich xuat public suffix va thong ke tan suat / ty le TLD nhu muc TLDs cua bai bao.
+
+PhishTank (phishing): 3582 domain, 159 TLD, .com = 1292 (36.069%).
+Tranco (doi chung): 8968 domain, 498 TLD, .com = 3811 (42.496%).
+
+GIOI HAN BAT BUOC GHI TRONG BAO CAO:
+1. Day la tai hien PHUONG PHAP THONG KE TLD, khong tai lap day du bai bao.
+2. PhishTank online-valid la snapshot cac URL phishing dang hoat dong; KHONG xac minh domain moi dang ky.
+3. Tranco la proxy doi chung, KHONG xac nhan domain an toan.
+4. Danh sach PhishTank va Tranco co khung lay mau khac nhau; khong so sanh truc tiep ty le nay voi 55.18% .com cua nghien cuu goc nhu cung mot tong the.
+5. Bai bao goc con phan tich registrar, DNS, TLS, lifetime... chua duoc tai lap boi script nay.
+6. Du lieu khong tu dong duoc truy cap website nghi van hoac cap nhat tu Internet.
+
+Tap tin: 01_so_sanh_tld.png, top10_tld_doi_chieu.csv, phan_bo_tld_chi_tiet.csv, thong_ke.json

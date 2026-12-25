@@ -1,0 +1,7 @@
+﻿split,month,source,label,count
+test,2026-10,PhishTank,1,724
+test,2026-10,Tranco,0,2984
+train,2026-08,PhishTank,1,1412
+train,2026-08,Tranco,0,2994
+validation,2026-09,PhishTank,1,1446
+validation,2026-09,Tranco,0,2990

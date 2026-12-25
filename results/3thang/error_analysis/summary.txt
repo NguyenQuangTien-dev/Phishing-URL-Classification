@@ -1,0 +1,19 @@
+DT089 - ERROR ANALYSIS ON TEST SET
+Model: LightGBM, seed=42
+Data: data\processed\domains_3thang.csv
+Test n: 3708 (negatives 2984, positives 724)
+Threshold (selected on Validation): 0.90852206
+TN: 2966
+FP: 18
+FN: 502
+TP: 222
+FPR: 0.6032%
+Recall: 30.6630%
+Precision: 92.5000%
+
+INTERPRETATION / LIMITATIONS:
+- Negative samples are Tranco proxies, not verified safe domains.
+- PhishTank was collected as one current snapshot; timestamps are submission times.
+- Tranco timestamps are historical list dates, not domain creation dates.
+- A single run does not establish real-world time drift or generalization.
+- This analysis never opens or visits any of the domains.

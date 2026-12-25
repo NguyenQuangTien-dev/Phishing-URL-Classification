@@ -1,0 +1,7 @@
+﻿model,seed,split,TN,FP,FN,TP
+Logistic Regression,42,validation,2961,29,1042,404
+Logistic Regression,42,test,2952,32,513,211
+LightGBM,42,validation,2961,29,939,507
+LightGBM,42,test,2960,24,489,235
+LightGBM,43,test,2955,29,489,235
+LightGBM,44,test,2957,27,496,228

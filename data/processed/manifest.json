@@ -1,0 +1,32 @@
+{
+  "phish_sha256": "580d8c0b6b72563dcd493c6293a5efb484c0f78fad6383c165bccfc957fe7a23",
+  "phishtank_file": "data\\raw\\verified_online.csv",
+  "tranco_files": [
+    {
+      "file": "data\\raw\\tranco_645ZX-1m.csv.zip",
+      "list_date": "2026-08-15",
+      "sha256": "3a03dcf41ce6a27386fc3729898b80289962b533c12c5438ba3878615105d8e7",
+      "sampled": 3000
+    },
+    {
+      "file": "data\\raw\\tranco_N2PYW-1m.csv.zip",
+      "list_date": "2026-09-15",
+      "sha256": "553242b62ae505a997506c2b31386acbef484f5b4f777b41b6b1dacb8c338774",
+      "sampled": 3000
+    },
+    {
+      "file": "data\\raw\\tranco_N26XW-1m.csv.zip",
+      "list_date": "2026-10-14",
+      "sha256": "e6bb8797a052f74adeaa4649afd18a2efc8231ad1a4dbe65889085f35da271cf",
+      "sampled": 3000
+    }
+  ],
+  "seed": 42,
+  "caveat": "PhishTank online-valid is a current-active snapshot, not a complete historical feed. Tranco rank does not prove safety.",
+  "dropped_conflicting_benign_domains": 10,
+  "output_rows": 21043,
+  "label_counts": {
+    "1": 12075,
+    "0": 8968
+  }
+}

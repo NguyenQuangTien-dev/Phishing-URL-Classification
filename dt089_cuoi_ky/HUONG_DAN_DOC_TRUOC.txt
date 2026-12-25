@@ -1,0 +1,44 @@
+DT089 | BO MA RIENG CHO BAI CUOI KY (KHONG GHI DE DU AN GOC)
+
+MUC DICH
+- 00_kiem_tra_du_an.py: doc ten file, kiem tra cot CSV trong project hien tai. KHONG sua file goc.
+- 01_tao_dataset_DT089.py: tao dataset_clean.csv tu PhishTank + Tranco.
+- 02_huan_luyen_DT089.py: chia tap theo registered domain, huan luyen LR/LightGBM, xuat danh gia.
+
+CHAY TRONG TERMINAL VS CODE (Windows PowerShell)
+1. Mo Folder DT089_starter trong VS Code.
+2. Giai nen bo ma nay VAO THU MUC CON dt089_cuoi_ky (khong copy de len cac file cu).
+3. (Kich hoat .venv neu da co) va chay:
+   python -m pip install -r .\dt089_cuoi_ky\requirements.txt
+4. Kiem ke du an:
+   python .\dt089_cuoi_ky\00_kiem_tra_du_an.py --project .
+   Xem file dt089_cuoi_ky_outputs/kiem_ke_du_an.json, hoac gui file cho nguoi ho tro.
+5. Neu DA CO file data/raw/phishtank.csv va data/raw/tranco.csv phu hop:
+   python .\dt089_cuoi_ky\01_tao_dataset_DT089.py --phish data/raw/phishtank.csv --tranco data/raw/tranco.csv --out dt089_cuoi_ky_outputs/dataset_clean.csv
+6. Train + danh gia:
+   python .\dt089_cuoi_ky\02_huan_luyen_DT089.py --dataset dt089_cuoi_ky_outputs/dataset_clean.csv --out dt089_cuoi_ky_outputs/lan_chay_01
+
+OUTPUT:
+ - audit.json: tong so mau, chia train/test, so domain overlap (phai = 0)
+ - danh_gia_mo_hinh.csv: Precision, Recall, F1, Accuracy, AUC va confusion matrix
+ - muc_do_dac_trung_lightgbm.csv: feature importance
+ - ket_qua_terminal.txt: bang ket qua in tren Terminal
+
+QUAN TRONG:
+A) Khong tu dong tai du lieu goc, khong truy cap cac URL nguy hiem; script chi phan tich chuoi URL.
+B) Tranco la danh sach ten mien pho bien, KHONG khang dinh moi domain la benign; label 0 chi proxy.
+C) Neu khong co ngay QUAN SAT THUC cua tung mau cho ca 2 lop, KHONG DUOC khai bao da chia theo thoi gian.
+D) Chi dung --split time-domain voi dataset co url,label,observed_at va ngay tin cay; trong truong hop do, can tham so --confirm-timestamps-reliable. Phan mem se loai domain xuyen ranh gioi thoi gian.
+E) Tuyet doi khong nhan nham 3 bang CSV doi chieu bai bao la dataset huan luyen.
+F) Script khong tu ghi de bao cao da co, neu muon lap lai thi chon --out khac.
+G) Day la bo ma MOI, tach biet voi bai cua thay va script 12_doi_chieu_so_lieu_bai_bao.py.
+H) Ket qua duoc tinh TU TAP DU LIEU NHAP VAO; khong duoc dung ket qua test gia lap de bao cao.
+
+SO SANH DE CHUNG MINH VAI TRO DOMAIN LEAKAGE
+(Chi de tham chieu; random split co the co chung registered domain o train/test)
+   python .\dt089_cuoi_ky\02_huan_luyen_DT089.py --dataset dt089_cuoi_ky_outputs/dataset_clean.csv --split random --out dt089_cuoi_ky_outputs/lan_chay_random
+   python .\dt089_cuoi_ky\02_huan_luyen_DT089.py --dataset dt089_cuoi_ky_outputs/dataset_clean.csv --split domain --out dt089_cuoi_ky_outputs/lan_chay_domain
+So sanh 2 file danh_gia_mo_hinh.csv, audit.json; neu random khong trung domain thi dung ket qua thuc te, khong duoc ket luan co leakage.
+Cach chia theo thoi gian chi duoc dung neu NGAY QUAN SAT CUA TUNG URL TIN CAY.
+
+Can bao cao nhung han che: de tai su dung Tranco lam negative proxy; so sanh cac duong link day du voi domain root co the tao dau hieu de doan le, nen ket qua model chua khang dinh kha nang phat hien URL phishing ngoai thuc te.

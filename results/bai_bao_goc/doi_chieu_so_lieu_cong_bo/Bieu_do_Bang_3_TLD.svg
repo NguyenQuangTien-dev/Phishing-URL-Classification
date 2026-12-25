@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="562" viewBox="0 0 1060 562">
+<rect width="1060" height="562" fill="#fffdfa"/>
+<text x="35" y="47" fill="#343434" font-family="Arial" font-size="24" font-weight="bold">Thống kê TLD – Bảng 3</text>
+<text x="35" y="72" fill="#666" font-family="Arial" font-size="13">Nguồn: bảng số liệu tác giả công bố • Đồ thị được vẽ lại, không tính từ dữ liệu gốc</text>
+<text x="40" y="113" font-size="15" font-family="Arial" fill="#434343">.com</text>
+<rect x="157" y="99" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="99" width="675" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="115" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">8,347</text>
+<text x="40" y="150" font-size="15" font-family="Arial" fill="#434343">.top</text>
+<rect x="157" y="136" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="136" width="89" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="152" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">1,103</text>
+<text x="40" y="187" font-size="15" font-family="Arial" fill="#434343">.info</text>
+<rect x="157" y="173" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="173" width="68" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="189" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">849</text>
+<text x="40" y="224" font-size="15" font-family="Arial" fill="#434343">.online</text>
+<rect x="157" y="210" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="210" width="44" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="226" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">556</text>
+<text x="40" y="261" font-size="15" font-family="Arial" fill="#434343">.xyz</text>
+<rect x="157" y="247" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="247" width="38" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="263" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">476</text>
+<text x="40" y="298" font-size="15" font-family="Arial" fill="#434343">.net</text>
+<rect x="157" y="284" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="284" width="23" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="300" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">291</text>
+<text x="40" y="335" font-size="15" font-family="Arial" fill="#434343">.bond</text>
+<rect x="157" y="321" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="321" width="19" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="337" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">237</text>
+<text x="40" y="372" font-size="15" font-family="Arial" fill="#434343">.shop</text>
+<rect x="157" y="358" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="358" width="14" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="374" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">182</text>
+<text x="40" y="409" font-size="15" font-family="Arial" fill="#434343">.site</text>
+<rect x="157" y="395" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="395" width="13" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="411" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">165</text>
+<text x="40" y="446" font-size="15" font-family="Arial" fill="#434343">.delivery</text>
+<rect x="157" y="432" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="432" width="11" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="448" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">143</text>
+<text x="40" y="483" font-size="15" font-family="Arial" fill="#434343">.ru</text>
+<rect x="157" y="469" width="675" height="22" rx="3" fill="#f3e8df"/>
+<rect x="157" y="469" width="11" height="22" rx="3" fill="#bf9275"/>
+<text x="847" y="485" font-size="15" font-weight="bold" font-family="Arial" fill="#434343">143</text>
+</svg>

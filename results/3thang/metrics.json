@@ -1,0 +1,118 @@
+[
+  {
+    "model": "LogisticRegression_baseline",
+    "seed": 42,
+    "validation": {
+      "pr_auc": 0.74202,
+      "roc_auc": 0.81898
+    },
+    "test": {
+      "pr_auc": 0.62308,
+      "roc_auc": 0.79731
+    },
+    "threshold_val": 0.8971554759412096,
+    "val_fpr": 0.009698996655518394,
+    "test_fpr": 0.010723860589812333,
+    "test_recall_at_validation_1pct_fpr": 0.2914364640883978,
+    "n_train": 4406,
+    "n_val": 4436,
+    "n_test": 3708,
+    "drift": {
+      "test_early": {
+        "pr_auc": 0.73492,
+        "roc_auc": 0.78832
+      },
+      "test_late": {
+        "pr_auc": 0.48334,
+        "roc_auc": 0.83777
+      }
+    }
+  },
+  {
+    "model": "LightGBM",
+    "seed": 42,
+    "validation": {
+      "pr_auc": 0.7884,
+      "roc_auc": 0.84257
+    },
+    "test": {
+      "pr_auc": 0.66753,
+      "roc_auc": 0.82608
+    },
+    "threshold_val": 0.908522057460302,
+    "val_fpr": 0.009698996655518394,
+    "test_fpr": 0.006032171581769437,
+    "test_recall_at_validation_1pct_fpr": 0.30662983425414364,
+    "n_train": 4406,
+    "n_val": 4436,
+    "n_test": 3708,
+    "drift": {
+      "test_early": {
+        "pr_auc": 0.76414,
+        "roc_auc": 0.81462
+      },
+      "test_late": {
+        "pr_auc": 0.57685,
+        "roc_auc": 0.8745
+      }
+    }
+  },
+  {
+    "model": "LightGBM",
+    "seed": 43,
+    "validation": {
+      "pr_auc": 0.7884,
+      "roc_auc": 0.84257
+    },
+    "test": {
+      "pr_auc": 0.66753,
+      "roc_auc": 0.82608
+    },
+    "threshold_val": 0.908522057460302,
+    "val_fpr": 0.009698996655518394,
+    "test_fpr": 0.006032171581769437,
+    "test_recall_at_validation_1pct_fpr": 0.30662983425414364,
+    "n_train": 4406,
+    "n_val": 4436,
+    "n_test": 3708,
+    "drift": {
+      "test_early": {
+        "pr_auc": 0.76414,
+        "roc_auc": 0.81462
+      },
+      "test_late": {
+        "pr_auc": 0.57685,
+        "roc_auc": 0.8745
+      }
+    }
+  },
+  {
+    "model": "LightGBM",
+    "seed": 44,
+    "validation": {
+      "pr_auc": 0.7884,
+      "roc_auc": 0.84257
+    },
+    "test": {
+      "pr_auc": 0.66753,
+      "roc_auc": 0.82608
+    },
+    "threshold_val": 0.908522057460302,
+    "val_fpr": 0.009698996655518394,
+    "test_fpr": 0.006032171581769437,
+    "test_recall_at_validation_1pct_fpr": 0.30662983425414364,
+    "n_train": 4406,
+    "n_val": 4436,
+    "n_test": 3708,
+    "drift": {
+      "test_early": {
+        "pr_auc": 0.76414,
+        "roc_auc": 0.81462
+      },
+      "test_late": {
+        "pr_auc": 0.57685,
+        "roc_auc": 0.8745
+      }
+    }
+  }
+]

@@ -1,0 +1,4 @@
+﻿split,total,phishing_1,tranco_proxy_0,phishing_ratio_pct,min_timestamp,max_timestamp,phish_unique_dates,tranco_unique_dates,tranco_dates,tranco_single_day_concentration_pct
+train,4406,1412,2994,32.05,2026-08-01T02:56:51Z,2026-08-31T22:35:01Z,31,1,['2026-08-15'],100.0
+validation,4436,1446,2990,32.6,2026-09-01T01:58:26Z,2026-09-30T23:07:14Z,30,1,['2026-09-15'],100.0
+test,3708,724,2984,19.53,2026-10-01T02:49:58Z,2026-10-15T00:53:35Z,15,1,['2026-10-14'],100.0

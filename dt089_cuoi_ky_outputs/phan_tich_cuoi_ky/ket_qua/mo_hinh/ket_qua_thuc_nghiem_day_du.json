@@ -1,0 +1,441 @@
+{
+  "experiment_note": "Danh gia tham do tren bo du lieu hien co domains_3thang.csv (12,550 mau). Khong tuyen bo giai quyet hoan toan Temporal Leakage do khac biet ban chat moc thoi gian giua PhishTank submission_time (snapshot thang 10/2026) va Tranco list_date.",
+  "data_path": "data/processed/domains_3thang.csv",
+  "features": [
+    "domain_length",
+    "stem_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "digit_ratio",
+    "vowel_ratio",
+    "entropy",
+    "longest_label",
+    "tld_length",
+    "punycode",
+    "starts_digit",
+    "double_hyphen"
+  ],
+  "split_sizes": {
+    "train": {
+      "n": 4406,
+      "pos": 1412,
+      "neg": 2994
+    },
+    "validation": {
+      "n": 4436,
+      "pos": 1446,
+      "neg": 2990
+    },
+    "test": {
+      "n": 3708,
+      "pos": 724,
+      "neg": 2984
+    }
+  },
+  "threshold_rule": "Chon nguong duy nhat tren Validation negatives sao cho Validation FPR <= 1.0%",
+  "logistic_regression_baseline": {
+    "seed": 42,
+    "hyperparameters": {
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "scaler": "StandardScaler"
+    },
+    "threshold_val": 0.8971554759412096,
+    "validation": {
+      "accuracy": 0.7585662759242561,
+      "precision": 0.9330254041570438,
+      "recall": 0.2793914246196404,
+      "f1_score": 0.43001596593932945,
+      "specificity": 0.9903010033444816,
+      "fpr": 0.009698996655518394,
+      "pr_auc": 0.7420249761117496,
+      "roc_auc": 0.818976001147208,
+      "tn": 2961,
+      "fp": 29,
+      "fn": 1042,
+      "tp": 404
+    },
+    "test": {
+      "accuracy": 0.8530204962243797,
+      "precision": 0.8683127572016461,
+      "recall": 0.2914364640883978,
+      "f1_score": 0.4364012409513961,
+      "specificity": 0.9892761394101877,
+      "fpr": 0.010723860589812333,
+      "pr_auc": 0.6230829475272874,
+      "roc_auc": 0.7973063983973456,
+      "tn": 2952,
+      "fp": 32,
+      "fn": 513,
+      "tp": 211
+    },
+    "exploratory_test_halves": {
+      "test_early": {
+        "accuracy": 0.7405609492988133,
+        "precision": 0.9411764705882353,
+        "recall": 0.2724458204334365,
+        "f1_score": 0.4225690276110444,
+        "specificity": 0.9908940397350994,
+        "fpr": 0.009105960264900662,
+        "pr_auc": 0.734923751631876,
+        "roc_auc": 0.7883171785619092,
+        "tn": 1197,
+        "fp": 11,
+        "fn": 470,
+        "tp": 176,
+        "n": 1854,
+        "phishing_count": 646,
+        "tranco_count": 1208,
+        "phishing_ratio": 0.3484358144552319
+      },
+      "test_late": {
+        "accuracy": 0.9654800431499461,
+        "precision": 0.625,
+        "recall": 0.44871794871794873,
+        "f1_score": 0.5223880597014925,
+        "specificity": 0.9881756756756757,
+        "fpr": 0.011824324324324325,
+        "pr_auc": 0.4833431864973227,
+        "roc_auc": 0.8377656502656502,
+        "tn": 1755,
+        "fp": 21,
+        "fn": 43,
+        "tp": 35,
+        "n": 1854,
+        "phishing_count": 78,
+        "tranco_count": 1776,
+        "phishing_ratio": 0.042071197411003236
+      }
+    }
+  },
+  "lightgbm_main_3_seeds": {
+    "note": "Ba lan huan luyen LightGBM tren cung 1 tap chia du lieu voi bagging (subsample=0.8, subsample_freq=1) va feature subsampling (colsample_bytree=0.8) o cac seed 42, 43, 44. Day KHONG phai 3 tap Test doc lap.",
+    "hyperparameters": {
+      "n_estimators": 220,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "max_depth": 6,
+      "class_weight": "balanced",
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8
+    },
+    "runs": [
+      {
+        "model": "LightGBM",
+        "config": "subsample=0.80, subsample_freq=1, colsample_bytree=0.80",
+        "seed": 42,
+        "threshold_val": 0.9015367824646338,
+        "validation": {
+          "accuracy": 0.781785392245266,
+          "precision": 0.9458955223880597,
+          "recall": 0.3506224066390041,
+          "f1_score": 0.5116044399596368,
+          "specificity": 0.9903010033444816,
+          "fpr": 0.009698996655518394,
+          "pr_auc": 0.7917624710890481,
+          "roc_auc": 0.8451310731483922,
+          "tn": 2961,
+          "fp": 29,
+          "fn": 939,
+          "tp": 507
+        },
+        "test": {
+          "accuracy": 0.8616504854368932,
+          "precision": 0.9073359073359073,
+          "recall": 0.324585635359116,
+          "f1_score": 0.47812817904374366,
+          "specificity": 0.9919571045576407,
+          "fpr": 0.00804289544235925,
+          "pr_auc": 0.6669043554311198,
+          "roc_auc": 0.8260462336883266,
+          "tn": 2960,
+          "fp": 24,
+          "fn": 489,
+          "tp": 235
+        },
+        "exploratory_test_halves": {
+          "test_early": {
+            "accuracy": 0.7529665587918015,
+            "precision": 0.9519230769230769,
+            "recall": 0.3065015479876161,
+            "f1_score": 0.4637002341920375,
+            "specificity": 0.9917218543046358,
+            "fpr": 0.008278145695364239,
+            "pr_auc": 0.7653126748699765,
+            "roc_auc": 0.8163039745350911,
+            "tn": 1198,
+            "fp": 10,
+            "fn": 448,
+            "tp": 198,
+            "n": 1854,
+            "phishing_count": 646,
+            "tranco_count": 1208,
+            "phishing_ratio": 0.3484358144552319
+          },
+          "test_late": {
+            "accuracy": 0.9703344120819849,
+            "precision": 0.7254901960784313,
+            "recall": 0.47435897435897434,
+            "f1_score": 0.5736434108527132,
+            "specificity": 0.9921171171171171,
+            "fpr": 0.007882882882882882,
+            "pr_auc": 0.566877023905979,
+            "roc_auc": 0.868651103026103,
+            "tn": 1762,
+            "fp": 14,
+            "fn": 41,
+            "tp": 37,
+            "n": 1854,
+            "phishing_count": 78,
+            "tranco_count": 1776,
+            "phishing_ratio": 0.042071197411003236
+          }
+        }
+      },
+      {
+        "model": "LightGBM",
+        "config": "subsample=0.80, subsample_freq=1, colsample_bytree=0.80",
+        "seed": 43,
+        "threshold_val": 0.8943522566035312,
+        "validation": {
+          "accuracy": 0.7847159603246168,
+          "precision": 0.9471766848816029,
+          "recall": 0.359612724757953,
+          "f1_score": 0.5213032581453634,
+          "specificity": 0.9903010033444816,
+          "fpr": 0.009698996655518394,
+          "pr_auc": 0.7900523613115437,
+          "roc_auc": 0.8443737076562262,
+          "tn": 2961,
+          "fp": 29,
+          "fn": 926,
+          "tp": 520
+        },
+        "test": {
+          "accuracy": 0.860302049622438,
+          "precision": 0.8901515151515151,
+          "recall": 0.324585635359116,
+          "f1_score": 0.4757085020242915,
+          "specificity": 0.9902815013404825,
+          "fpr": 0.009718498659517426,
+          "pr_auc": 0.6638747037994736,
+          "roc_auc": 0.825191074311614,
+          "tn": 2955,
+          "fp": 29,
+          "fn": 489,
+          "tp": 235
+        },
+        "exploratory_test_halves": {
+          "test_early": {
+            "accuracy": 0.7513484358144552,
+            "precision": 0.9425837320574163,
+            "recall": 0.30495356037151705,
+            "f1_score": 0.4608187134502924,
+            "specificity": 0.9900662251655629,
+            "fpr": 0.009933774834437087,
+            "pr_auc": 0.763408135212142,
+            "roc_auc": 0.8158670012096857,
+            "tn": 1196,
+            "fp": 12,
+            "fn": 449,
+            "tp": 197,
+            "n": 1854,
+            "phishing_count": 646,
+            "tranco_count": 1208,
+            "phishing_ratio": 0.3484358144552319
+          },
+          "test_late": {
+            "accuracy": 0.9692556634304207,
+            "precision": 0.6909090909090909,
+            "recall": 0.48717948717948717,
+            "f1_score": 0.5714285714285714,
+            "specificity": 0.9904279279279279,
+            "fpr": 0.009572072072072071,
+            "pr_auc": 0.5777750545140948,
+            "roc_auc": 0.8666731635481635,
+            "tn": 1759,
+            "fp": 17,
+            "fn": 40,
+            "tp": 38,
+            "n": 1854,
+            "phishing_count": 78,
+            "tranco_count": 1776,
+            "phishing_ratio": 0.042071197411003236
+          }
+        }
+      },
+      {
+        "model": "LightGBM",
+        "config": "subsample=0.80, subsample_freq=1, colsample_bytree=0.80",
+        "seed": 44,
+        "threshold_val": 0.9004075082500625,
+        "validation": {
+          "accuracy": 0.7826871055004508,
+          "precision": 0.9462962962962963,
+          "recall": 0.3533886583679115,
+          "f1_score": 0.5146022155085599,
+          "specificity": 0.9903010033444816,
+          "fpr": 0.009698996655518394,
+          "pr_auc": 0.7919591135234034,
+          "roc_auc": 0.84585305097212,
+          "tn": 2961,
+          "fp": 29,
+          "fn": 935,
+          "tp": 511
+        },
+        "test": {
+          "accuracy": 0.8589536138079827,
+          "precision": 0.8941176470588236,
+          "recall": 0.3149171270718232,
+          "f1_score": 0.46578140960163433,
+          "specificity": 0.9909517426273459,
+          "fpr": 0.009048257372654156,
+          "pr_auc": 0.6634527457981403,
+          "roc_auc": 0.8256467735843467,
+          "tn": 2957,
+          "fp": 27,
+          "fn": 496,
+          "tp": 228
+        },
+        "exploratory_test_halves": {
+          "test_early": {
+            "accuracy": 0.749730312837109,
+            "precision": 0.9504950495049505,
+            "recall": 0.29721362229102166,
+            "f1_score": 0.4528301886792453,
+            "specificity": 0.9917218543046358,
+            "fpr": 0.008278145695364239,
+            "pr_auc": 0.7630296654325177,
+            "roc_auc": 0.8153390451684333,
+            "tn": 1198,
+            "fp": 10,
+            "fn": 454,
+            "tp": 192,
+            "n": 1854,
+            "phishing_count": 646,
+            "tranco_count": 1208,
+            "phishing_ratio": 0.3484358144552319
+          },
+          "test_late": {
+            "accuracy": 0.9681769147788565,
+            "precision": 0.6792452830188679,
+            "recall": 0.46153846153846156,
+            "f1_score": 0.549618320610687,
+            "specificity": 0.9904279279279279,
+            "fpr": 0.009572072072072071,
+            "pr_auc": 0.5732339138858873,
+            "roc_auc": 0.8715530434280434,
+            "tn": 1759,
+            "fp": 17,
+            "fn": 42,
+            "tp": 36,
+            "n": 1854,
+            "phishing_count": 78,
+            "tranco_count": 1776,
+            "phishing_ratio": 0.042071197411003236
+          }
+        }
+      }
+    ],
+    "summary_3_seeds": {
+      "threshold_val": {
+        "mean": 0.8987655157727424,
+        "std_sample": 0.003863477375874539,
+        "min": 0.8943522566035312,
+        "max": 0.9015367824646338
+      },
+      "val_fpr": {
+        "mean": 0.009698996655518394,
+        "std_sample": 0.0,
+        "min": 0.009698996655518394,
+        "max": 0.009698996655518394
+      },
+      "val_pr_auc": {
+        "mean": 0.791257981974665,
+        "std_sample": 0.001048717287573847,
+        "min": 0.7900523613115437,
+        "max": 0.7919591135234034
+      },
+      "val_roc_auc": {
+        "mean": 0.8451192772589128,
+        "std_sample": 0.0007397421975434398,
+        "min": 0.8443737076562262,
+        "max": 0.84585305097212
+      },
+      "test_accuracy": {
+        "mean": 0.860302049622438,
+        "std_sample": 0.0013484358144552067,
+        "min": 0.8589536138079827,
+        "max": 0.8616504854368932
+      },
+      "test_precision": {
+        "mean": 0.8972016898487487,
+        "std_sample": 0.008997739918130347,
+        "min": 0.8901515151515151,
+        "max": 0.9073359073359073
+      },
+      "test_recall": {
+        "mean": 0.3213627992633517,
+        "std_sample": 0.005582115862330637,
+        "min": 0.3149171270718232,
+        "max": 0.324585635359116
+      },
+      "test_f1_score": {
+        "mean": 0.4732060302232232,
+        "std_sample": 0.0065427404618025155,
+        "min": 0.46578140960163433,
+        "max": 0.47812817904374366
+      },
+      "test_specificity": {
+        "mean": 0.9910634495084897,
+        "std_sample": 0.0008433684579167621,
+        "min": 0.9902815013404825,
+        "max": 0.9919571045576407
+      },
+      "test_fpr": {
+        "mean": 0.008936550491510277,
+        "std_sample": 0.0008433684579167502,
+        "min": 0.00804289544235925,
+        "max": 0.009718498659517426
+      },
+      "test_pr_auc": {
+        "mean": 0.664743935009578,
+        "std_sample": 0.0018828368057491973,
+        "min": 0.6634527457981403,
+        "max": 0.6669043554311198
+      },
+      "test_roc_auc": {
+        "mean": 0.8256280271947625,
+        "std_sample": 0.0004278877893054762,
+        "min": 0.825191074311614,
+        "max": 0.8260462336883266
+      },
+      "test_tn": {
+        "mean": 2957.3333333333335,
+        "std_sample": 2.516611478423583,
+        "min": 2955.0,
+        "max": 2960.0
+      },
+      "test_fp": {
+        "mean": 26.666666666666668,
+        "std_sample": 2.5166114784235836,
+        "min": 24.0,
+        "max": 29.0
+      },
+      "test_fn": {
+        "mean": 491.3333333333333,
+        "std_sample": 4.041451884327381,
+        "min": 489.0,
+        "max": 496.0
+      },
+      "test_tp": {
+        "mean": 232.66666666666666,
+        "std_sample": 4.041451884327381,
+        "min": 228.0,
+        "max": 235.0
+      }
+    }
+  }
+}

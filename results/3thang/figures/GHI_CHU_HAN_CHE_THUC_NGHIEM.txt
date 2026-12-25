@@ -1,0 +1,18 @@
+DT089 - NOTES FOR RESEARCH REPORT
+==================================
+1. PhishTank timestamp: original URL submission time. This data is a snapshot
+   of URLs still online on download day, with survivorship/selection bias.
+2. Tranco timestamp: daily list date, NOT the date each domain became benign.
+   Tranco domains are PROXY negatives, not guaranteed verified safe.
+3. Train/validation/test have no duplicated full domains in this pipeline;
+   this does not rule out other leakages or source/time confounding.
+4. Changing LightGBM seeds on the same split is not independent replication.
+5. Test FPR is observed at a threshold fixed from validation data; 1% is a
+   TARGET, not a guarantee that future deployment FPR will stay below 1%.
+6. Different class prevalence across time/test halves can change PR-AUC.
+   Do not claim concept/data drift solely from the early/late PR-AUC chart.
+7. For defensible chronological evaluation, collect dated historical
+   snapshots with comparable observation times for both classes, verify
+   label quality, and report uncertainty intervals (e.g., bootstrap).
+8. Current starter model uses only domain text. It is NOT a full URL detector.
+   It never requests the submitted URLs; do not open phishing links.

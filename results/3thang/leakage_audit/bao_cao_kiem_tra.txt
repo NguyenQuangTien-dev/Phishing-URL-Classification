@@ -1,0 +1,49 @@
+﻿DT089 - BAO CAO KIEM TRA RUI RO LEAKAGE VA SAI LECH THOI GIAN
+(Chuong trinh chi doc du lieu, khong sua data/model, khong mo URL)
+
+Nguon file: data\processed\domains_3thang.csv
+Tong so ban ghi: 12550
+So domain trung chinh xac: 0
+So domain trung sau khi chuan hoa: 0
+So domain co nhan xung dot: 0
+Domain khong hop le/rong: 0
+Domain khac biet sau chuan hoa: 0
+
+CHIA TAP (cung logic thoi gian voi 02_train.py)
+train: n=4406; phishing (1)=1412; Tranco proxy (0)=2994
+validation: n=4436; phishing (1)=1446; Tranco proxy (0)=2990
+test: n=3708; phishing (1)=724; Tranco proxy (0)=2984
+Trung train-validation: 0
+Trung train-test: 0
+Trung validation-test: 0
+
+NGUON DU LIEU THEO THANG
+     split   month    source  label  count
+      test 2026-10 PhishTank      1    724
+      test 2026-10    Tranco      0   2984
+     train 2026-08 PhishTank      1   1412
+     train 2026-08    Tranco      0   2994
+validation 2026-09 PhishTank      1   1446
+validation 2026-09    Tranco      0   2990
+
+NGAY GAN CHO CAC MAU NHAN 0 (TRANCO)
+      date source  count
+2026-08-15 Tranco   2994
+2026-09-15 Tranco   2990
+2026-10-14 Tranco   2984
+train: 100.00% mau nhan 0 nam cung mot ngay
+validation: 100.00% mau nhan 0 nam cung mot ngay
+test: 100.00% mau nhan 0 nam cung mot ngay
+nua dau Test: 1854 mau, 646 phishing (34.84%)
+nua cuoi Test: 1854 mau, 78 phishing (4.21%)
+
+DANH GIA CAC RUI RO CHUA DUOC PHEP KIEM TRA TRUNG LOAI TRU:
+[CANH BAO] PhishTank verified_online.csv (online-valid) la snapshot cac URL con hoat dong o ngay tai, khong phai bo mau lich su dong thoi voi ba Tranco lists.
+[CANH BAO] timestamp PhishTank = submission_time; timestamp Tranco = list_date. Hai loai thoi gian khac nhau; viec cat theo thoi gian co the gay sai lech.
+[CANH BAO] 01_prepare.py loai domain Tranco co mat trong TOAN BO PhishTank snapshot truoc khi chia thoi gian: co nguy co su dung thong tin tuong lai de loc tap am tinh.
+[CANH BAO] Tranco la proxy nhan 0, khong phai tap benign da xac minh; dac trung co the hoc khac biet nguon lay mau.
+[CANH BAO] 02_train.py thay seed LightGBM 42/43/44 nhung khong bat sampling ngau nhien, nen ket qua giong nhau khong phai bang chung 3 lan thu doc lap.
+[GIOI HAN] Zero-trung-domain khong chung minh temporal generalization, khong chung minh khong co selection bias va khong chung minh domain nhan 0 an toan.
+
+KET LUAN: Day la bao cao audit ban dau. Khong thay doi ket qua huan luyen hien tai.
+Can thiet ke lai cach thu thap historical snapshots cho ca hai nhom neu muon khai bao danh gia du doan theo thoi gian mot cach chat che.

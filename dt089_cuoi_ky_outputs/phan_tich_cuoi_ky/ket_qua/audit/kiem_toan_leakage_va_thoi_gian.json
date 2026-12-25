@@ -1,0 +1,282 @@
+{
+  "dataset_inventory": {
+    "real_data": {
+      "raw_phishtank": {
+        "path": "data/raw/verified_online.csv",
+        "rows": 64231,
+        "unique_domains": 12075,
+        "time_range": "2011-02-18T10:50:32Z -> 2026-10-15T00:53:35Z",
+        "note": "Snapshot PhishTank cac URL verified=yes, online=yes tai thoi diem tai (~2026-10-15)."
+      },
+      "raw_tranco_lists": [
+        "data/raw/tranco_645ZX-1m.csv.zip (list_date=2026-08-15, 1,000,000 domains)",
+        "data/raw/tranco_N2PYW-1m.csv.zip (list_date=2026-09-15, 1,000,000 domains)",
+        "data/raw/tranco_N26XW-1m.csv.zip (list_date=2026-10-14, 1,000,000 domains)"
+      ],
+      "processed_full": {
+        "path": "data/processed/domains.csv",
+        "rows": 21043
+      },
+      "processed_3months_primary": {
+        "path": "data/processed/domains_3thang.csv",
+        "rows": 12550,
+        "phishing_1": 3582,
+        "tranco_proxy_0": 8968
+      }
+    },
+    "demo_synthetic_data": {
+      "paths": [
+        "demo/make_fake_data.py",
+        "demo/online-valid.csv",
+        "demo/tranco_2026-08-15.csv",
+        "demo/tranco_2026-09-15.csv",
+        "demo/tranco_2026-10-15.csv"
+      ],
+      "demo_phishtank_rows": 450,
+      "note": "Du lieu gia lap .test chi dung kiem thu ky thuat; KHONG dung trong bao cao."
+    }
+  },
+  "domain_leakage_audit": {
+    "exact_domain": {
+      "total_duplicates_in_dataset": 0,
+      "unique_values_in_dataset": 12550,
+      "contradictory_labels_count": 0,
+      "train_vs_validation": 0,
+      "train_vs_test": 0,
+      "validation_vs_test": 0,
+      "all_three_splits": 0
+    },
+    "normalized_domain": {
+      "total_duplicates_in_dataset": 0,
+      "unique_values_in_dataset": 12550,
+      "contradictory_labels_count": 0,
+      "train_vs_validation": 0,
+      "train_vs_test": 0,
+      "validation_vs_test": 0,
+      "all_three_splits": 0
+    },
+    "registrable_etld_plus_1": {
+      "total_duplicates_in_dataset": 0,
+      "unique_values_in_dataset": 12550,
+      "contradictory_labels_count": 0,
+      "train_vs_validation": 0,
+      "train_vs_test": 0,
+      "validation_vs_test": 0,
+      "all_three_splits": 0
+    }
+  },
+  "normalization_checks": {
+    "exact_vs_normalized_diff": 0,
+    "normalized_vs_etld1_diff": 0,
+    "domains_without_public_suffix_e_g_ip": 2
+  },
+  "split_statistics": [
+    {
+      "split": "train",
+      "total": 4406,
+      "phishing_1": 1412,
+      "tranco_proxy_0": 2994,
+      "phishing_ratio_pct": 32.05,
+      "min_timestamp": "2026-08-01T02:56:51Z",
+      "max_timestamp": "2026-08-31T22:35:01Z",
+      "phish_unique_dates": 31,
+      "tranco_unique_dates": 1,
+      "tranco_dates": [
+        "2026-08-15"
+      ],
+      "tranco_single_day_concentration_pct": 100.0
+    },
+    {
+      "split": "validation",
+      "total": 4436,
+      "phishing_1": 1446,
+      "tranco_proxy_0": 2990,
+      "phishing_ratio_pct": 32.6,
+      "min_timestamp": "2026-09-01T01:58:26Z",
+      "max_timestamp": "2026-09-30T23:07:14Z",
+      "phish_unique_dates": 30,
+      "tranco_unique_dates": 1,
+      "tranco_dates": [
+        "2026-09-15"
+      ],
+      "tranco_single_day_concentration_pct": 100.0
+    },
+    {
+      "split": "test",
+      "total": 3708,
+      "phishing_1": 724,
+      "tranco_proxy_0": 2984,
+      "phishing_ratio_pct": 19.53,
+      "min_timestamp": "2026-10-01T02:49:58Z",
+      "max_timestamp": "2026-10-15T00:53:35Z",
+      "phish_unique_dates": 15,
+      "tranco_unique_dates": 1,
+      "tranco_dates": [
+        "2026-10-14"
+      ],
+      "tranco_single_day_concentration_pct": 100.0
+    }
+  ],
+  "test_chronological_halves": {
+    "test_early": {
+      "n": 1854,
+      "phishing_1": 646,
+      "tranco_proxy_0": 1208,
+      "phishing_ratio_pct": 34.84,
+      "min_timestamp": "2026-10-01T02:49:58Z",
+      "max_timestamp": "2026-10-14T00:00:00Z"
+    },
+    "test_late": {
+      "n": 1854,
+      "phishing_1": 78,
+      "tranco_proxy_0": 1776,
+      "phishing_ratio_pct": 4.21,
+      "min_timestamp": "2026-10-14T00:00:00Z",
+      "max_timestamp": "2026-10-15T00:53:35Z"
+    }
+  },
+  "preprocessing_lookahead_audit": {
+    "raw_phishtank_total_rows": 64231,
+    "raw_phishtank_unique_domains": 12075,
+    "raw_phishtank_min_submission": "2011-02-18T10:50:32Z",
+    "raw_phishtank_max_submission": "2026-10-15T00:53:35Z",
+    "tranco_total_sampled_rows": 9000,
+    "tranco_unique_sampled_domains": 8978,
+    "tranco_duplicates_across_3_lists": 22,
+    "tranco_cross_list_overlap": {
+      "2026-08-15_vs_2026-09-15": 8,
+      "2026-08-15_vs_2026-10-14": 6,
+      "2026-09-15_vs_2026-10-14": 8
+    },
+    "total_unique_conflicting_domains_dropped": 10,
+    "manifest_dropped_conflicting_benign_domains": 10,
+    "per_tranco_list_conflict_audit": [
+      {
+        "tranco_file": "data/raw/tranco_645ZX-1m.csv.zip",
+        "list_date": "2026-08-15",
+        "total_domains_in_raw_list": 999991,
+        "sampled_count": 3000,
+        "conflicts_with_full_phishtank": 6,
+        "conflicts_first_seen_in_phishtank_after_list_date": 0,
+        "conflicts_first_seen_in_phishtank_on_or_before_list_date": 6,
+        "conflicts_first_seen_after_train_end": 0,
+        "conflicts_first_seen_after_val_end": 0,
+        "conflict_examples_count": 6,
+        "conflict_details": [
+          {
+            "domain_masked_tld": "*.wiki",
+            "tranco_list_date": "2026-08-15",
+            "phishtank_first_submission": "2026-03-12T23:36:08Z",
+            "phishtank_last_submission": "2026-08-03T22:30:56Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.tc",
+            "tranco_list_date": "2026-08-15",
+            "phishtank_first_submission": "2026-05-22T20:32:05Z",
+            "phishtank_last_submission": "2026-09-17T13:27:29Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.com",
+            "tranco_list_date": "2026-08-15",
+            "phishtank_first_submission": "2024-02-07T15:07:38Z",
+            "phishtank_last_submission": "2026-06-30T19:33:29Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.gy",
+            "tranco_list_date": "2026-08-15",
+            "phishtank_first_submission": "2025-10-13T14:15:16Z",
+            "phishtank_last_submission": "2025-10-13T14:15:16Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.io",
+            "tranco_list_date": "2026-08-15",
+            "phishtank_first_submission": "2024-08-09T20:38:04Z",
+            "phishtank_last_submission": "2024-08-09T20:38:45Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.app",
+            "tranco_list_date": "2026-08-15",
+            "phishtank_first_submission": "2026-01-23T13:41:39Z",
+            "phishtank_last_submission": "2026-09-02T20:21:07Z",
+            "is_future_relative_to_list_date": false
+          }
+        ]
+      },
+      {
+        "tranco_file": "data/raw/tranco_N2PYW-1m.csv.zip",
+        "list_date": "2026-09-15",
+        "total_domains_in_raw_list": 999991,
+        "sampled_count": 3000,
+        "conflicts_with_full_phishtank": 2,
+        "conflicts_first_seen_in_phishtank_after_list_date": 0,
+        "conflicts_first_seen_in_phishtank_on_or_before_list_date": 2,
+        "conflicts_first_seen_after_train_end": 0,
+        "conflicts_first_seen_after_val_end": 0,
+        "conflict_examples_count": 2,
+        "conflict_details": [
+          {
+            "domain_masked_tld": "*.io",
+            "tranco_list_date": "2026-09-15",
+            "phishtank_first_submission": "2026-06-18T18:29:26Z",
+            "phishtank_last_submission": "2026-06-18T18:29:26Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.dev",
+            "tranco_list_date": "2026-09-15",
+            "phishtank_first_submission": "2022-05-01T22:41:11Z",
+            "phishtank_last_submission": "2026-10-14T18:58:47Z",
+            "is_future_relative_to_list_date": false
+          }
+        ]
+      },
+      {
+        "tranco_file": "data/raw/tranco_N26XW-1m.csv.zip",
+        "list_date": "2026-10-14",
+        "total_domains_in_raw_list": 999993,
+        "sampled_count": 3000,
+        "conflicts_with_full_phishtank": 3,
+        "conflicts_first_seen_in_phishtank_after_list_date": 0,
+        "conflicts_first_seen_in_phishtank_on_or_before_list_date": 3,
+        "conflicts_first_seen_after_train_end": 0,
+        "conflicts_first_seen_after_val_end": 0,
+        "conflict_examples_count": 3,
+        "conflict_details": [
+          {
+            "domain_masked_tld": "*.com",
+            "tranco_list_date": "2026-10-14",
+            "phishtank_first_submission": "2026-08-19T18:07:35Z",
+            "phishtank_last_submission": "2026-10-12T17:53:43Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.com.br",
+            "tranco_list_date": "2026-10-14",
+            "phishtank_first_submission": "2023-09-26T03:21:19Z",
+            "phishtank_last_submission": "2023-09-26T03:21:19Z",
+            "is_future_relative_to_list_date": false
+          },
+          {
+            "domain_masked_tld": "*.dev",
+            "tranco_list_date": "2026-10-14",
+            "phishtank_first_submission": "2022-05-01T22:41:11Z",
+            "phishtank_last_submission": "2026-10-14T18:58:47Z",
+            "is_future_relative_to_list_date": false
+          }
+        ]
+      }
+    ]
+  },
+  "critical_risks_and_caveats": [
+    "1. Khong co Domain Leakage (0 trung chinh xac, 0 trung sau chuan hoa, 0 trung eTLD+1) giua Train, Validation va Test tren domains_3thang.csv.",
+    "2. Co rui ro Look-ahead Filtering khi tien xu ly trong 01_prepare.py: script loai domain Tranco xuat hien trong TOAN BO PhishTank snapshot (gom ca cac URL nop trong thang 09-10/2026) truoc khi chia tap Train/Val/Test.",
+    "3. Sai lech ban chat moc thoi gian: PhishTank su dung submission_time (rai lien tuc theo ngay trong 1 snapshot con hoat dong tai thang 10/2026, gay survivorship bias), trong khi Tranco su dung list_date (100% mau am tinh moi tap don vao dung 1 ngay: 2026-08-15, 2026-09-15, 2026-10-14).",
+    "4. Hau qua truc tiep tren tap Test: nua dau Test (truoc/tai 2026-10-14) co 34.84% phishing, con nua sau Test chi co 4.21% phishing do toan bo 2.984 domain Tranco tap trung tai 2026-10-14T00:00:00Z. Do do khong the tuyen bo da chung minh kha nang du doan theo thoi gian nghiem ngat.",
+    "5. Nhan am tinh (label=0) tu Tranco chi la nhan proxy (ten mien pho bien), khong phai tap URL hop phap duoc xac minh doc lap; mo hinh co nguy co hoc khac biet giua hai nguon lay mau (selection/source bias)."
+  ]
+}

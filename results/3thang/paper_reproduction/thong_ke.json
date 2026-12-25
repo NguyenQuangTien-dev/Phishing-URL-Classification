@@ -1,0 +1,14 @@
+{
+  "PhishTank (phishing)": {
+    "total_domains": 3582,
+    "distinct_tlds": 159,
+    "dot_com_count": 1292,
+    "dot_com_percent": 36.069
+  },
+  "Tranco (doi chung)": {
+    "total_domains": 8968,
+    "distinct_tlds": 498,
+    "dot_com_count": 3811,
+    "dot_com_percent": 42.496
+  }
+}
